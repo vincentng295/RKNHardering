@@ -88,7 +88,7 @@ class IpComparisonCheckerTest {
     }
 
     @Test
-    fun `mixed ipv4 and ipv6 responses require review instead of detection`() {
+    fun `mixed ipv4 and ipv6 responses are normal dual stack`() {
         val result = IpComparisonChecker.evaluate(
             context,
             listOf(
@@ -99,8 +99,8 @@ class IpComparisonCheckerTest {
         )
 
         assertFalse(result.detected)
-        assertTrue(result.needsReview)
-        assertEquals(context.getString(R.string.checker_ip_comp_status_ipv4_ipv6), result.nonRuGroup.statusLabel)
+        assertFalse(result.needsReview)
+        assertEquals(context.getString(R.string.checker_ip_comp_status_match), result.nonRuGroup.statusLabel)
     }
 
     @Test

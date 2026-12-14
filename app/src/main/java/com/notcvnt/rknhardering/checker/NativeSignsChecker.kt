@@ -767,6 +767,8 @@ object NativeSignsChecker {
         var needsReview = false
 
         for (item in rootFindings) {
+            // Untrusted apps may be unable to open selinuxfs on stock devices.
+            if (item.kind == "selinux" && item.detail != "permissive") continue
             val detail = item.detail ?: "?"
             val (description, confidence) = when (item.kind) {
                 "su_binary" -> Pair(
@@ -862,7 +864,8 @@ object NativeSignsChecker {
         val findings = mutableListOf<Finding>()
         val evidence = mutableListOf<EvidenceItem>()
 
-        for (finding in emulatorFindings) {
+        // "ro.kernel.qemu=0" explicitly says "not QEMU" (stock Samsung sets it).
+        for (finding in emulatorFindings.filterNot { it.kind == "qemu_prop" && it.detail?.endsWith("=0") == true }) {
             val detail = finding.detail ?: finding.kind
             val confidence = if (finding.kind in HIGH_CONFIDENCE_EMULATOR_KINDS) {
                 EvidenceConfidence.HIGH

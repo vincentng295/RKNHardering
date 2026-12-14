@@ -814,7 +814,7 @@ object IndirectSignsChecker {
             findings.add(
                 Finding(
                     description = description,
-                    needsReview = true,
+                    isInformational = true,
                     source = EvidenceSource.PROXY_TECHNICAL_SIGNAL,
                     confidence = EvidenceConfidence.LOW,
                     family = signature.family,
@@ -824,7 +824,7 @@ object IndirectSignsChecker {
             evidence.add(
                 EvidenceItem(
                     source = EvidenceSource.PROXY_TECHNICAL_SIGNAL,
-                    detected = true,
+                    detected = false,
                     confidence = EvidenceConfidence.LOW,
                     description = description,
                     family = signature.family,
@@ -832,7 +832,6 @@ object IndirectSignsChecker {
                     kind = signature.kind,
                 ),
             )
-            needsReview = true
         }
 
         if (checkLocalListeners) {

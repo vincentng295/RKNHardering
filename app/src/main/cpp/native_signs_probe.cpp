@@ -1919,7 +1919,7 @@ static void detectTrimOracle(std::vector<std::string> &findings) {
             close(fd);
         }
     }
-    if (bindCount != rtmCount) {
+    if (rtmCount > 0 && bindCount != rtmCount) {
         std::string r = "trim_oracle|bind_probe=" + std::to_string(bindCount) +
                         " rtm_getlink=" + std::to_string(rtmCount) + " MISMATCH";
         findings.push_back(r);

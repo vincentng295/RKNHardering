@@ -46,4 +46,12 @@ class NativeEmulatorEvaluationTest {
         assertFalse(outcome.needsReview)
         assertTrue(outcome.evidence.isEmpty())
     }
+
+    @Test
+    fun qemuPropSetToZeroIsIgnored() {
+        val findings = listOf(NativeEmulatorFinding("qemu_prop", "ro.kernel.qemu=0"))
+        val outcome = NativeSignsChecker.evaluateEmulator(context, findings, emptyList())
+        assertTrue(outcome.findings.isEmpty())
+        assertTrue(outcome.evidence.isEmpty())
+    }
 }

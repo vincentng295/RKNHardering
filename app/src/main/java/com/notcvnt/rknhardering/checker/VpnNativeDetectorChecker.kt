@@ -47,6 +47,8 @@ object VpnNativeDetectorChecker {
         "route_count", "pmtu_mss_combined", "udp_pmtu_ok", "normal_pmtu",
         "timing_oracle", "backpressure", "gso_failed", "gso_send_failed",
         "gso_ok", "hw_timestamp", "vpnhide_ifindex_clean", "vpnhide_ifconf_clean",
+        // Expected SELinux restrictions on stock Android.
+        "fib_trie_denied", "inet_diag_denied",
     )
 
     private val UNAVAILABLE_KINDS = setOf(
@@ -135,7 +137,9 @@ object VpnNativeDetectorChecker {
             )
             return
         }
-        if (item.kind in INFORMATIONAL_KINDS) {
+        // Android 11+ blocks RTM_GETLINK for apps: a zero count cannot be compared.
+        val blockedGetlink = item.kind == "trim_oracle" && "rtm_getlink=0 " in item.detail
+        if (item.kind in INFORMATIONAL_KINDS || blockedGetlink) {
             findings += Finding(
                 description = description,
                 isInformational = true,

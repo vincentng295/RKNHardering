@@ -349,7 +349,6 @@ object IpComparisonChecker {
         val uniqueIps = successfulIps.distinct()
         val noIpCount = responses.count { it.ip == null && !it.ignoredIpv6Error }
         val ignoredIpv6ErrorCount = responses.count { it.ip == null && it.ignoredIpv6Error }
-        val families = successfulIps.mapNotNull(::detectFamily).distinct()
 
         return when {
             uniqueIps.isEmpty() && noIpCount > 0 -> IpCheckerGroupResult(
@@ -369,16 +368,9 @@ object IpComparisonChecker {
                 responses = responses,
                 ignoredIpv6ErrorCount = ignoredIpv6ErrorCount,
             )
-            families.size > 1 -> IpCheckerGroupResult(
-                title = title,
-                detected = false,
-                needsReview = true,
-                statusLabel = context.getString(R.string.checker_ip_comp_status_ipv4_ipv6),
-                summary = context.getString(R.string.checker_ip_comp_mixed_families, uniqueIps.joinToString()),
-                responses = responses,
-                ignoredIpv6ErrorCount = ignoredIpv6ErrorCount,
-            )
-            uniqueIps.size > 1 -> IpCheckerGroupResult(
+            // One IPv4 plus one IPv6 is normal dual stack; only two addresses
+            // of the same family are a mismatch.
+            uniqueIps.groupBy(::detectFamily).any { it.value.size > 1 } -> IpCheckerGroupResult(
                 title = title,
                 detected = true,
                 needsReview = false,
@@ -393,12 +385,12 @@ object IpComparisonChecker {
                 needsReview = false,
                 statusLabel = context.getString(R.string.checker_ip_comp_status_match),
                 summary = buildString {
-                    append(context.getString(R.string.checker_ip_comp_all_same, uniqueIps.single()))
+                    append(context.getString(R.string.checker_ip_comp_all_same, uniqueIps.joinToString()))
                     if (ignoredIpv6ErrorCount > 0) {
                         append(context.getString(R.string.checker_ip_comp_ipv6_ignored_suffix, ignoredIpv6ErrorCount))
                     }
                 },
-                canonicalIp = uniqueIps.single(),
+                canonicalIp = uniqueIps.firstOrNull { detectFamily(it) == IpFamily.IPV4 } ?: uniqueIps.first(),
                 responses = responses,
                 ignoredIpv6ErrorCount = ignoredIpv6ErrorCount,
             )

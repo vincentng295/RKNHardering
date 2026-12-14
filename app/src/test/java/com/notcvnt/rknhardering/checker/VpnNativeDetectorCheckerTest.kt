@@ -122,6 +122,22 @@ class VpnNativeDetectorCheckerTest {
     }
 
     @Test
+    fun `stock android restrictions do not need review`() {
+        NativeSignsBridge.detectVpnDetectorOverride = {
+            arrayOf(
+                "vdet|fib_trie_denied|SELinux denies /proc/net/fib_trie",
+                "vdet|inet_diag_denied|SELinux denies inet_diag netlink",
+                "vdet|trim_oracle|bind_probe=35 rtm_getlink=0 MISMATCH",
+            )
+        }
+
+        val result = runBlocking { VpnNativeDetectorChecker.check(context) }
+
+        assertFalse(result.needsReview)
+        assertTrue(result.evidence.isEmpty())
+    }
+
+    @Test
     fun `unknown deep kind remains visible in general category`() {
         NativeSignsBridge.detectVpnDetectorOverride = { arrayOf("vdet|future_kind|future detail") }
 
