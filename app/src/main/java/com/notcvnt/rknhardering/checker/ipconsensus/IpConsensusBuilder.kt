@@ -83,7 +83,10 @@ object IpConsensusBuilder {
 
         val crossChannelMismatch = computeCrossChannelMismatch(merged)
         val foreignIps = merged
-            .filter { it.countryCode != null && it.countryCode != "RU" }
+            .filter { candidate ->
+                val home = geoIp.geoFacts?.homeCountries.orEmpty()
+                home.isNotEmpty() && candidate.countryCode != null && candidate.countryCode.uppercase() !in home
+            }
             .map { it.value }
             .toSet()
         val geoCountryMismatch = merged

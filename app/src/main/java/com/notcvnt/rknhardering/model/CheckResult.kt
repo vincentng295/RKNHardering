@@ -13,7 +13,9 @@ data class GeoIpFacts(
     val asnCode: String? = null,
     val isp: String? = null,
     val org: String? = null,
+    /** IP country differs from every country the device reports (name kept for export compatibility). */
     val outsideRu: Boolean = false,
+    val homeCountries: Set<String> = emptySet(),
     val hosting: Boolean = false,
     val proxyDb: Boolean = false,
     val fetchError: Boolean = false,

@@ -271,12 +271,13 @@ object VerdictNarrativeBuilder {
         val foreignGeoSignal = result.geoIp.needsReview || result.geoIp.evidence.any {
             it.source == EvidenceSource.GEO_IP && it.detected
         }
-        val locationConfirmsRussia = result.locationSignals.findings.any {
+        val locationCountryKnown = result.locationSignals.locationFacts?.networkCountryIso != null ||
+            result.locationSignals.findings.any {
             it.description.contains("network_mcc_ru:true") ||
                 it.description.contains("cell_country_ru:true") ||
                 it.description.contains("location_country_ru:true")
         }
-        if (foreignGeoSignal && locationConfirmsRussia) {
+        if (foreignGeoSignal && locationCountryKnown) {
             reasons += context.getString(R.string.narrative_reason_geo_location_conflict)
         } else if (foreignGeoSignal) {
             reasons += context.getString(R.string.narrative_reason_geo_foreign)

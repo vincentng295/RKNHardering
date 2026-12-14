@@ -861,7 +861,6 @@ object NativeSignsChecker {
     ): PartialOutcome {
         val findings = mutableListOf<Finding>()
         val evidence = mutableListOf<EvidenceItem>()
-        var needsReview = false
 
         for (finding in emulatorFindings) {
             val detail = finding.detail ?: finding.kind
@@ -872,38 +871,36 @@ object NativeSignsChecker {
             }
             findings += Finding(
                 description = context.getString(R.string.checker_native_emulator_marker, detail),
-                needsReview = true,
+                isInformational = true,
                 source = EvidenceSource.NATIVE_EMULATOR,
                 confidence = confidence,
                 nativeSignalId = NativeSignalCatalog.fromEmulatorKind(finding.kind),
             )
             evidence += EvidenceItem(
                 source = EvidenceSource.NATIVE_EMULATOR,
-                detected = true,
+                detected = false,
                 confidence = confidence,
                 description = "Emulator marker [${finding.kind}]: $detail",
             )
-            needsReview = true
         }
 
         for (fact in buildFacts) {
             findings += Finding(
                 description = context.getString(R.string.checker_native_emulator_build, fact),
-                needsReview = true,
+                isInformational = true,
                 source = EvidenceSource.NATIVE_EMULATOR,
                 confidence = EvidenceConfidence.MEDIUM,
                 nativeSignalId = NativeSignalId.EMULATOR_BUILD,
             )
             evidence += EvidenceItem(
                 source = EvidenceSource.NATIVE_EMULATOR,
-                detected = true,
+                detected = false,
                 confidence = EvidenceConfidence.MEDIUM,
                 description = "Build emulator heuristic: $fact",
             )
-            needsReview = true
         }
 
-        return PartialOutcome(findings, evidence, needsReview = needsReview)
+        return PartialOutcome(findings, evidence)
     }
 
     internal fun collectBuildEmulatorFacts(): List<String> {

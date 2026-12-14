@@ -17,6 +17,7 @@ import com.notcvnt.rknhardering.model.GeoIpFacts
 import com.notcvnt.rknhardering.model.GeoIpResponse
 import com.notcvnt.rknhardering.network.DnsResolverConfig
 import com.notcvnt.rknhardering.network.ResolverNetworkStack
+import com.notcvnt.rknhardering.util.HomeCountryResolver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -643,9 +644,13 @@ object GeoIpChecker {
         findings.add(Finding(context.getString(R.string.checker_geo_info_org, snapshot.org), isInformational = true))
         findings.add(Finding(context.getString(R.string.checker_geo_info_asn, snapshot.asn), isInformational = true))
 
-        val foreignIp = snapshot.countryCode.isNotEmpty() && snapshot.countryCode != "RU"
+        val homeCountries = HomeCountryResolver.deviceCountries(context)
+        val ipCountry = snapshot.countryCode.uppercase()
+        val foreignIp = ipCountry.isNotEmpty() && homeCountries.isNotEmpty() && ipCountry !in homeCountries
         val needsReview = foreignIp && !snapshot.isHosting && !snapshot.isProxy
-        val foreignIpDesc = if (foreignIp) {
+        val foreignIpDesc = if (homeCountries.isEmpty()) {
+            context.getString(R.string.checker_geo_foreign_ip_unknown)
+        } else if (foreignIp) {
             context.getString(R.string.checker_geo_foreign_ip_yes, snapshot.countryCode)
         } else {
             context.getString(R.string.checker_geo_foreign_ip_no)
@@ -691,7 +696,6 @@ object GeoIpChecker {
         )
 
         val countryCode = snapshot.countryCode.uppercase().ifBlank { null }
-        val outsideRu = countryCode != null && countryCode != "RU"
         val asn = snapshot.asn.takeUnless { it.isBlank() || it == "N/A" }
         val geoFacts = GeoIpFacts(
             ip = snapshot.ip.takeUnless { it.isBlank() || it == "N/A" },
@@ -700,7 +704,8 @@ object GeoIpChecker {
             asnCode = HomeNetworkCatalog.extractAsnCode(asn),
             isp = snapshot.isp.takeUnless { it.isBlank() || it == "N/A" },
             org = snapshot.org.takeUnless { it.isBlank() || it == "N/A" },
-            outsideRu = outsideRu,
+            outsideRu = foreignIp,
+            homeCountries = homeCountries,
             hosting = snapshot.isHosting,
             proxyDb = snapshot.isProxy,
             fetchError = false,

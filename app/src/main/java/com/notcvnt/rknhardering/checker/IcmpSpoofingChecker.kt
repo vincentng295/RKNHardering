@@ -16,6 +16,7 @@ import java.io.IOException
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.util.Locale
+import com.notcvnt.rknhardering.util.HomeCountryResolver
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -74,8 +75,21 @@ object IcmpSpoofingChecker {
         val findings = mutableListOf<Finding>()
         val evidence = mutableListOf<EvidenceItem>()
 
+        val builtinApplicable = config.builtinTargetsEnabled &&
+            "RU" in HomeCountryResolver.deviceCountries(context)
+        if (config.builtinTargetsEnabled && !builtinApplicable && config.customTargets.none { it.host.isNotBlank() }) {
+            return@withContext CategoryResult(
+                name = context.getString(R.string.main_card_icmp_spoofing),
+                detected = false,
+                findings = listOf(
+                    Finding(context.getString(R.string.checker_icmp_not_applicable), isInformational = true),
+                ),
+            )
+        }
+
         val effectiveTargets = buildList {
-            if (config.builtinTargetsEnabled) addAll(defaultTargets)
+            // instagram.com answering ping is only suspicious where it is blocked (RU).
+            if (builtinApplicable) addAll(defaultTargets)
             config.customTargets
                 .filter { it.host.isNotBlank() }
                 .forEach { ct ->

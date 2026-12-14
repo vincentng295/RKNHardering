@@ -3,6 +3,7 @@ package com.notcvnt.rknhardering.util
 import android.content.Context
 import android.telephony.TelephonyManager
 import com.notcvnt.rknhardering.model.GeoIpFacts
+import java.util.Locale
 
 internal object HomeCountryResolver {
 
@@ -11,6 +12,18 @@ internal object HomeCountryResolver {
         val sources: List<String>,
         val conflict: Boolean,
     )
+
+    /**
+     * Countries the device itself reports (mobile network and SIM), upper-case ISO codes.
+     * Empty when unknown (no SIM, emulator, WSA): callers must not assume any country then.
+     */
+    fun deviceCountries(context: Context): Set<String> = runCatching {
+        val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+        listOfNotNull(tm?.networkCountryIso, tm?.simCountryIso)
+            .map { it.trim().uppercase(Locale.US) }
+            .filter { it.isNotEmpty() }
+            .toSet()
+    }.getOrDefault(emptySet())
 
     fun resolve(context: Context, geoFacts: GeoIpFacts?): Resolved {
         val geo = geoFacts?.countryCode?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }

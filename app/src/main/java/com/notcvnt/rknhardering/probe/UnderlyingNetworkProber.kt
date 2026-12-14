@@ -115,9 +115,8 @@ object UnderlyingNetworkProber {
     }
 
     private val RU_PROBE_TARGET = ProbeTarget(
-        displayHost = "ipv4-internet.yandex.net",
+        displayHost = "ip.mail.ru",
         urls = listOf(
-            "https://ipv4-internet.yandex.net/api/v0/ip",
             "https://ip.mail.ru",
         ),
     )

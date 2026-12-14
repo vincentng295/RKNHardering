@@ -23,6 +23,13 @@ class IcmpSpoofingCheckerTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
 
+    @org.junit.Before
+    fun setUp() {
+        org.robolectric.Shadows.shadowOf(
+            context.getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager,
+        ).setNetworkCountryIso("ru")
+    }
+
     @After
     fun tearDown() {
         IcmpSpoofingChecker.dependenciesOverride = null

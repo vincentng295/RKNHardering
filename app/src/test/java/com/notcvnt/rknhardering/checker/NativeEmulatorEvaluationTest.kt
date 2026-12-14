@@ -19,10 +19,10 @@ class NativeEmulatorEvaluationTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
 
     @Test
-    fun qemuPipeIsHighConfidenceNeedsReview() {
+    fun qemuPipeIsHighConfidenceInformational() {
         val findings = listOf(NativeEmulatorFinding("qemu_pipe", "/dev/qemu_pipe"))
         val outcome = NativeSignsChecker.evaluateEmulator(context, findings, emptyList())
-        assertTrue(outcome.needsReview)
+        assertFalse(outcome.needsReview)
         assertFalse(outcome.detected)
         val ev = outcome.evidence.single()
         assertEquals(EvidenceSource.NATIVE_EMULATOR, ev.source)
@@ -36,7 +36,7 @@ class NativeEmulatorEvaluationTest {
             emptyList(),
             listOf("Build.FINGERPRINT=generic/sdk_gphone"),
         )
-        assertTrue(outcome.needsReview)
+        assertFalse(outcome.needsReview)
         assertEquals(EvidenceConfidence.MEDIUM, outcome.evidence.single().confidence)
     }
 

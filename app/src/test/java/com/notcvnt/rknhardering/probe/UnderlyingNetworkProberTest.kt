@@ -109,7 +109,7 @@ class UnderlyingNetworkProberTest {
             ),
             comparisons = mapOf(
                 vpnNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("198.51.100.10"),
+                    listOf("https://ip.mail.ru") to successfulComparison("198.51.100.10"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -118,7 +118,7 @@ class UnderlyingNetworkProberTest {
                     ) to successfulComparison("203.0.113.10"),
                 ),
                 wifiNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("203.0.113.1"),
+                    listOf("https://ip.mail.ru") to successfulComparison("203.0.113.1"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -140,7 +140,7 @@ class UnderlyingNetworkProberTest {
         assertEquals("203.0.113.10", result.nonRuTarget.vpnIp)
         assertEquals("203.0.113.1", result.ruTarget.directIp)
         assertEquals("203.0.113.2", result.nonRuTarget.directIp)
-        assertEquals("ipv4-internet.yandex.net", result.ruTarget.targetHost)
+        assertEquals("ip.mail.ru", result.ruTarget.targetHost)
         assertEquals("api-ipv4.ip.sb", result.nonRuTarget.targetHost)
         assertEquals("203.0.113.10", result.vpnIp)
         assertEquals("203.0.113.2", result.underlyingIp)
@@ -154,7 +154,7 @@ class UnderlyingNetworkProberTest {
             snapshots = listOf(snapshot(vpnNetwork, "tun0", hasVpnTransport = true)),
             comparisons = mapOf(
                 vpnNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to failureComparison("RU endpoint timeout"),
+                    listOf("https://ip.mail.ru") to failureComparison("RU endpoint timeout"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -185,7 +185,7 @@ class UnderlyingNetworkProberTest {
             snapshots = listOf(snapshot(vpnNetwork, "tun0", hasVpnTransport = true)),
             comparisons = mapOf(
                 vpnNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("198.51.100.10"),
+                    listOf("https://ip.mail.ru") to successfulComparison("198.51.100.10"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -218,7 +218,7 @@ class UnderlyingNetworkProberTest {
             ),
             comparisons = mapOf(
                 vpnNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("198.51.100.10"),
+                    listOf("https://ip.mail.ru") to successfulComparison("198.51.100.10"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -227,7 +227,7 @@ class UnderlyingNetworkProberTest {
                     ) to successfulComparison("203.0.113.10"),
                 ),
                 wifiNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("203.0.113.1"),
+                    listOf("https://ip.mail.ru") to successfulComparison("203.0.113.1"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -293,7 +293,7 @@ class UnderlyingNetworkProberTest {
             ),
             comparisons = mapOf(
                 vpnNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("198.51.100.10"),
+                    listOf("https://ip.mail.ru") to successfulComparison("198.51.100.10"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -302,7 +302,7 @@ class UnderlyingNetworkProberTest {
                     ) to failureComparison("vpn non-ru timeout"),
                 ),
                 wifiNetwork to mapOf(
-                    listOf("https://ipv4-internet.yandex.net/api/v0/ip", "https://ip.mail.ru") to successfulComparison("203.0.113.1"),
+                    listOf("https://ip.mail.ru") to successfulComparison("203.0.113.1"),
                     listOf(
                         "https://api-ipv4.ip.sb/ip",
                         "https://checkip.amazonaws.com",
@@ -391,7 +391,7 @@ class UnderlyingNetworkProberTest {
             osDeviceComparisonFetcher = { interfaceName, _, _, _, targetUrls ->
                 osDeviceFetcherCalled = true
                 when {
-                    interfaceName == "tun0" && targetUrls?.contains("https://ipv4-internet.yandex.net/api/v0/ip") == true ->
+                    interfaceName == "tun0" && targetUrls?.contains("https://ip.mail.ru") == true ->
                         successfulComparison("203.0.113.50")
                     interfaceName == "tun0" ->
                         successfulComparison("203.0.113.51")
@@ -429,7 +429,7 @@ class UnderlyingNetworkProberTest {
                 failureComparison("should not be called")
             },
             osDeviceComparisonFetcher = { interfaceName, _, _, _, targetUrls ->
-                val isRu = targetUrls?.contains("https://ipv4-internet.yandex.net/api/v0/ip") == true
+                val isRu = targetUrls?.contains("https://ip.mail.ru") == true
                 when (interfaceName) {
                     // tun0 returns VPN exit IP
                     "tun0" -> if (isRu) successfulComparison("10.8.0.1") else successfulComparison("10.8.0.2")

@@ -99,13 +99,11 @@ internal object RttTriangulationChecker {
             return@withContext CategoryResult(
                 name = CATEGORY_NAME,
                 detected = false,
-                needsReview = true,
                 findings = listOf(
                     Finding(
                         description = context.getString(R.string.checker_rtt_summary_inconclusive),
-                        needsReview = true,
+                        isInformational = true,
                         source = EvidenceSource.RTT_TRIANGULATION,
-                        confidence = EvidenceConfidence.LOW,
                     ),
                 ),
             )
@@ -115,13 +113,11 @@ internal object RttTriangulationChecker {
             return@withContext CategoryResult(
                 name = CATEGORY_NAME,
                 detected = false,
-                needsReview = true,
                 findings = listOf(
                     Finding(
                         description = context.getString(R.string.checker_rtt_summary_unsupported_country),
-                        needsReview = true,
+                        isInformational = true,
                         source = EvidenceSource.RTT_TRIANGULATION,
-                        confidence = EvidenceConfidence.LOW,
                     ),
                 ),
             )

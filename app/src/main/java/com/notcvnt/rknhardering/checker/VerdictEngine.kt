@@ -56,7 +56,6 @@ object VerdictEngine {
         EvidenceSource.NATIVE_HOST_ROUTE,
         EvidenceSource.NATIVE_HOOK_MARKERS,
         EvidenceSource.NATIVE_LIBRARY_INTEGRITY,
-        EvidenceSource.NATIVE_EMULATOR,
         EvidenceSource.SANDBOX_ISOLATION,
     )
 
@@ -168,7 +167,8 @@ object VerdictEngine {
         }
 
         // R4
-        val locationConfirmsRussia = locationSignals.findings.any {
+        val locationCountryKnown = locationSignals.locationFacts?.networkCountryIso != null ||
+            locationSignals.findings.any {
             it.description.contains("network_mcc_ru:true") ||
                 it.description.contains("cell_country_ru:true") ||
                 it.description.contains("location_country_ru:true")
@@ -185,7 +185,7 @@ object VerdictEngine {
             ipConsensus.crossChannelMismatch ||
             ipConsensus.probeTargetDivergence ||
             ipConsensus.probeTargetDirectDivergence
-        if (locationConfirmsRussia && geo?.outsideRu == true && !expectedRoamingExit) {
+        if (locationCountryKnown && geo?.outsideRu == true && !expectedRoamingExit) {
             return decision(
                 Verdict.DETECTED,
                 VerdictRuleCode.R4_LOCATION_GEO_CONFLICT,
@@ -193,7 +193,7 @@ object VerdictEngine {
                 participant("geo_outside_russia", setOf(EvidenceSource.GEO_IP)),
             )
         }
-        if (locationConfirmsRussia &&
+        if (locationCountryKnown &&
             (geo?.hosting == true || geo?.proxyDb == true) &&
             geo.outsideRu != true &&
             !anyOtherSignal

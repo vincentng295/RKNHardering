@@ -21,7 +21,7 @@ class LocationSignalsCheckerTest {
     }
 
     @Test
-    fun `foreign network mcc sets needs review`() {
+    fun `foreign network mcc is not a signal`() {
         val result = LocationSignalsChecker.evaluate(
             snapshot(
                 networkMcc = "244",
@@ -31,17 +31,13 @@ class LocationSignalsCheckerTest {
             ),
         )
 
-        assertTrue(result.detected)
-        assertTrue(result.needsReview)
-        assertTrue(
-            result.evidence.any {
-                it.source == EvidenceSource.LOCATION_SIGNALS && it.confidence == EvidenceConfidence.MEDIUM
-            },
-        )
+        assertFalse(result.detected)
+        assertFalse(result.needsReview)
+        assertFalse(result.evidence.any { it.source == EvidenceSource.LOCATION_SIGNALS })
     }
 
     @Test
-    fun `foreign network mcc with roaming lowers confidence`() {
+    fun `roaming foreign network is not a signal`() {
         val result = LocationSignalsChecker.evaluate(
             snapshot(
                 networkMcc = "244",
@@ -52,16 +48,12 @@ class LocationSignalsCheckerTest {
         )
 
         assertFalse(result.detected)
-        assertTrue(result.needsReview)
-        assertTrue(
-            result.evidence.any {
-                it.source == EvidenceSource.LOCATION_SIGNALS && it.confidence == EvidenceConfidence.LOW
-            },
-        )
+        assertFalse(result.needsReview)
+        assertFalse(result.evidence.any { it.source == EvidenceSource.LOCATION_SIGNALS })
     }
 
     @Test
-    fun `mcc 310 non roaming network is detected as location signal`() {
+    fun `mcc 310 network is not a signal`() {
         val result = LocationSignalsChecker.evaluate(
             snapshot(
                 networkMcc = "310",
@@ -71,16 +63,9 @@ class LocationSignalsCheckerTest {
             ),
         )
 
-        assertTrue(result.detected)
-        assertTrue(result.needsReview)
-        assertTrue(result.findings.any { it.description == "Network MCC 310 (US) is not Russia" })
-        assertTrue(
-            result.evidence.any {
-                it.source == EvidenceSource.LOCATION_SIGNALS &&
-                    it.detected &&
-                    it.confidence == EvidenceConfidence.MEDIUM
-            },
-        )
+        assertFalse(result.detected)
+        assertFalse(result.needsReview)
+        assertFalse(result.evidence.any { it.source == EvidenceSource.LOCATION_SIGNALS })
     }
 
     @Test
@@ -369,7 +354,7 @@ class LocationSignalsCheckerTest {
     }
 
     @Test
-    fun `dual sim non-ru network with non-roaming matching sim gives medium confidence`() {
+    fun `dual sim non-ru network is not a signal`() {
         val result = LocationSignalsChecker.evaluate(
             snapshot(
                 networkMcc = "202",
@@ -385,17 +370,13 @@ class LocationSignalsCheckerTest {
             ),
         )
 
-        assertTrue(result.detected)
-        assertTrue(result.needsReview)
-        assertTrue(
-            result.evidence.any {
-                it.source == EvidenceSource.LOCATION_SIGNALS && it.confidence == EvidenceConfidence.MEDIUM
-            },
-        )
+        assertFalse(result.detected)
+        assertFalse(result.needsReview)
+        assertFalse(result.evidence.any { it.source == EvidenceSource.LOCATION_SIGNALS })
     }
 
     @Test
-    fun `dual sim non-ru network with roaming matching sim gives low confidence`() {
+    fun `dual sim roaming non-ru network is not a signal`() {
         val result = LocationSignalsChecker.evaluate(
             snapshot(
                 networkMcc = "202",
@@ -409,12 +390,8 @@ class LocationSignalsCheckerTest {
         )
 
         assertFalse(result.detected)
-        assertTrue(result.needsReview)
-        assertTrue(
-            result.evidence.any {
-                it.source == EvidenceSource.LOCATION_SIGNALS && it.confidence == EvidenceConfidence.LOW
-            },
-        )
+        assertFalse(result.needsReview)
+        assertFalse(result.evidence.any { it.source == EvidenceSource.LOCATION_SIGNALS })
     }
 
     @Test
@@ -518,7 +495,7 @@ class LocationSignalsCheckerTest {
     }
 
     @Test
-    fun `empty sim cards list produces no sim findings and medium confidence for non-ru network`() {
+    fun `empty sim cards on non-ru network is not a signal`() {
         val result = LocationSignalsChecker.evaluate(
             snapshot(
                 networkMcc = "244",
@@ -528,14 +505,10 @@ class LocationSignalsCheckerTest {
             ),
         )
 
-        assertTrue(result.detected)
-        assertTrue(result.needsReview)
+        assertFalse(result.detected)
+        assertFalse(result.needsReview)
         assertFalse(result.findings.any { it.description.startsWith("SIM[") })
-        assertTrue(
-            result.evidence.any {
-                it.source == EvidenceSource.LOCATION_SIGNALS && it.confidence == EvidenceConfidence.MEDIUM
-            },
-        )
+        assertFalse(result.evidence.any { it.source == EvidenceSource.LOCATION_SIGNALS })
     }
 
     @Test

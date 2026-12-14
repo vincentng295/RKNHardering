@@ -36,7 +36,7 @@ class IpConsensusBuilderTest {
         name = "GeoIP",
         detected = false,
         findings = emptyList(),
-        geoFacts = GeoIpFacts(ip = ip, countryCode = countryCode, asn = asn),
+        geoFacts = GeoIpFacts(ip = ip, countryCode = countryCode, asn = asn, homeCountries = setOf("RU")),
     )
 
     private fun ipComparison(

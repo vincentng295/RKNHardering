@@ -173,6 +173,7 @@ class RttTriangulationCheckerTest {
         )
 
         assertFalse(result.detected)
+        assertFalse(result.needsReview)
         assertTrue(result.findings.any { "RU only" in it.description })
     }
 

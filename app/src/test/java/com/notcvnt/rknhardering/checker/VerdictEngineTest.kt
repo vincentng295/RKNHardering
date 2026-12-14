@@ -627,7 +627,7 @@ class VerdictEngineTest {
     }
 
     @Test
-    fun `R6 emulator evidence alone yields needs review`() {
+    fun `R6 emulator evidence alone yields needs review is ignored`() {
         val verdict = VerdictEngine.evaluate(
             geoIp = category(),
             directSigns = category(),
@@ -639,7 +639,7 @@ class VerdictEngineTest {
                 evidence = listOf(evidence(EvidenceSource.NATIVE_EMULATOR, EvidenceConfidence.HIGH)),
             ),
         )
-        assertEquals(Verdict.NEEDS_REVIEW, verdict)
+        assertEquals(Verdict.NOT_DETECTED, verdict)
     }
 
     @Test

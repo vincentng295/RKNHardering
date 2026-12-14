@@ -934,7 +934,7 @@ object LocationSignalsChecker {
     internal fun evaluate(snapshot: LocationSnapshot): CategoryResult {
         val findings = mutableListOf<Finding>()
         val evidence = mutableListOf<EvidenceItem>()
-        var needsReview = false
+        val needsReview = false
 
         val homeSim = selectHomeSim(snapshot)
         val homeSimCountryIsRussia = homeSim?.simMcc == RUSSIA_MCC
@@ -1027,33 +1027,6 @@ object LocationSignalsChecker {
                     description = homeRoutedRoamingReason
                         ?: "Foreign SIM connected via Russian visited network",
                 )
-            }
-
-            if (!networkIsRussia) {
-                // Foreign visited network. If this is a Russian SIM roaming
-                // abroad (homeSimCountryIsRussia), the public IP is expected
-                // to belong to the home (Russian) operator and bypass cannot
-                // be inferred from country alone — drop confidence to LOW.
-                val matchingSim = snapshot.simCards.firstOrNull { it.simMcc == snapshot.networkMcc }
-                val confidence = if (matchingSim?.isRoaming == true || homeSimCountryIsRussia) {
-                    EvidenceConfidence.LOW
-                } else {
-                    EvidenceConfidence.MEDIUM
-                }
-                val description = "Network MCC ${snapshot.networkMcc} ($networkCountry) is not Russia"
-                findings += Finding(
-                    description = description,
-                    needsReview = true,
-                    source = EvidenceSource.LOCATION_SIGNALS,
-                    confidence = confidence,
-                )
-                evidence += EvidenceItem(
-                    source = EvidenceSource.LOCATION_SIGNALS,
-                    detected = true,
-                    confidence = confidence,
-                    description = description,
-                )
-                needsReview = true
             }
         }
 

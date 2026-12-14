@@ -21,6 +21,9 @@ class GeoIpCheckerTest {
 
     @Test
     fun `foreign residential ip requires review but is not detected`() {
+        org.robolectric.Shadows.shadowOf(
+            context.getSystemService(android.content.Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager,
+        ).setNetworkCountryIso("ru")
         val result = GeoIpChecker.evaluate(
             context,
             GeoIpChecker.GeoIpSnapshot(
@@ -43,6 +46,28 @@ class GeoIpCheckerTest {
         assertTrue(result.needsReview)
         assertTrue(result.evidence.isEmpty())
         assertTrue(result.findings.any { it.source == EvidenceSource.GEO_IP && it.needsReview })
+    }
+
+    @Test
+    fun `ip country is not compared when device reports no country`() {
+        val snapshot = GeoIpChecker.GeoIpSnapshot(
+            ip = "11.22.33.44",
+            country = "Vietnam",
+            countryCode = "VN",
+            isp = "ISP",
+            org = "ISP",
+            asn = "AS7552",
+            isProxy = false,
+            isHosting = false,
+            hostingVotes = 0,
+            hostingChecks = 0,
+            hostingSources = emptyList(),
+        )
+
+        val result = GeoIpChecker.evaluate(context, snapshot, emptyList())
+
+        assertFalse(result.needsReview)
+        assertFalse(result.geoFacts!!.outsideRu)
     }
 
     @Test
@@ -428,6 +453,9 @@ class GeoIpCheckerTest {
         val context: android.content.Context =
             androidx.test.core.app.ApplicationProvider.getApplicationContext()
 
+        org.robolectric.Shadows.shadowOf(
+            context.getSystemService(android.content.Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager,
+        ).setNetworkCountryIso("ru")
         val result = GeoIpChecker.evaluate(context, snapshot, emptyList())
 
         val facts = result.geoFacts
