@@ -29,7 +29,7 @@ class RttTriangulationCheckerTest {
     }
 
     // Case 1: no geoFacts, no SIM/network (Robolectric TelephonyManager returns empty ISOs)
-    // → country undetermined → detected=false, needsReview=true, finding contains "country undetermined"
+    // → country undetermined → detected=false, needsReview=false, finding contains "country undetermined"
     @Test
     fun `home_country_unknown_returns_inconclusive`() = runBlocking {
         val result = RttTriangulationChecker.check(
@@ -40,7 +40,7 @@ class RttTriangulationCheckerTest {
         )
 
         assertFalse(result.detected)
-        assertTrue(result.needsReview)
+        assertFalse(result.needsReview)
         assertTrue(result.findings.any { "country undetermined" in it.description })
     }
 

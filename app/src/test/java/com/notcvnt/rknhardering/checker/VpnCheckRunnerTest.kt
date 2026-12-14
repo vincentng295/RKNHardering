@@ -604,7 +604,7 @@ class VpnCheckRunnerTest {
 
     @Test
     fun `cancelled execution does not emit late updates`() = runBlocking {
-        val started = CountDownLatch(6)
+        val started = CountDownLatch(7)
         val release = CountDownLatch(1)
         val updates = mutableListOf<CheckUpdate>()
         val executionContext = ScanExecutionContext(scanId = 42L)
@@ -624,6 +624,10 @@ class VpnCheckRunnerTest {
             ipComparisonCheck = { _, _, _ ->
                 awaitRelease()
                 emptyIpComparison()
+            },
+            icmpSpoofingCheck = { _, _, _ ->
+                awaitRelease()
+                category("icmp")
             },
             directCheck = { _, _, _, _ ->
                 awaitRelease()
