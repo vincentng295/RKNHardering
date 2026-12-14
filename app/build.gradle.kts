@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -20,6 +22,32 @@ val prepareRobolectricRuntimeDeps by tasks.registering(Copy::class) {
     from(robolectricSdk33RuntimeDep)
     from(robolectricSdk35RuntimeDep)
     into(robolectricRuntimeDepsDir)
+}
+
+// Release signing: prefer MV2R_KEYSTORE.env (KEY=VALUE file at repo root), fall back to MV_* env vars.
+// Keys: MV_KEYSTORE_BASE64 (or MV_KEYSTORE_FILE), MV_KEYSTORE_PASSWORD, MV_KEY_ALIAS, MV_KEY_PASSWORD.
+val mvKeystoreEnv: Map<String, String> = run {
+    val f = rootProject.file("MV2R_KEYSTORE.env")
+    if (!f.exists()) emptyMap() else f.readLines()
+        .map { it.trim().trimEnd('\r') }
+        .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains('=') }
+        .associate { line ->
+            line.substringBefore('=').trim() to line.substringAfter('=').trim().removeSurrounding("\"")
+        }
+}
+fun mvKs(name: String): String? =
+    mvKeystoreEnv[name]?.takeIf { it.isNotEmpty() } ?: System.getenv(name)?.takeIf { it.isNotEmpty() }
+val mvKeystoreFile: File? = run {
+    val b64 = mvKeystoreEnv["MV_KEYSTORE_BASE64"]?.takeIf { it.isNotEmpty() }
+    val path = mvKs("MV_KEYSTORE_FILE")
+    when {
+        path != null && file(path).exists() -> file(path)
+        b64 != null -> layout.buildDirectory.file("mv-release.jks").get().asFile.also {
+            it.parentFile.mkdirs()
+            it.writeBytes(Base64.getMimeDecoder().decode(b64))
+        }
+        else -> null
+    }
 }
 
 android {
@@ -58,8 +86,20 @@ android {
         }
     }
 
+    signingConfigs {
+        if (mvKeystoreFile != null) {
+            create("release") {
+                storeFile = mvKeystoreFile
+                storePassword = mvKs("MV_KEYSTORE_PASSWORD")
+                keyAlias = mvKs("MV_KEY_ALIAS")
+                keyPassword = mvKs("MV_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

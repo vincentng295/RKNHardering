@@ -1,0 +1,52 @@
+name: Prepare keystore
+description: Write secret MV2R_KEYSTORE_ENV to MV2R_KEYSTORE.env and export the MV_* signing variables.
+inputs:
+  keystore-env:
+    description: Content of the MV2R_KEYSTORE_ENV secret (KEY=VALUE lines)
+    required: false
+    default: ""
+outputs:
+  signed:
+    description: "true if a keystore was prepared"
+    value: ${{ steps.ks.outputs.signed }}
+runs:
+  using: composite
+  steps:
+    - name: Prepare keystore
+      id: ks
+      shell: bash
+      env:
+        MV2R_KEYSTORE_ENV: ${{ inputs.keystore-env }}
+      run: |
+        set -euo pipefail
+        if [ -z "${MV2R_KEYSTORE_ENV:-}" ]; then
+          echo "No MV2R_KEYSTORE_ENV secret: building unsigned APK."
+          echo "signed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        umask 077
+        printf '%s\n' "$MV2R_KEYSTORE_ENV" > MV2R_KEYSTORE.env
+
+        # Parse KEY=VALUE (no `source`, to stay safe with special characters in passwords)
+        get() { grep -E "^$1=" MV2R_KEYSTORE.env | head -n1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^"//' -e 's/"$//'; }
+        KEY_PASSWORD="$(get MV_KEY_PASSWORD)"
+        KEYSTORE_PASSWORD="$(get MV_KEYSTORE_PASSWORD)"
+        KEY_ALIAS="$(get MV_KEY_ALIAS)"
+        KEYSTORE_B64="$(get MV_KEYSTORE_BASE64)"
+        for v in KEY_PASSWORD KEYSTORE_PASSWORD KEY_ALIAS KEYSTORE_B64; do
+          [ -n "${!v}" ] || { echo "::error::MV2R_KEYSTORE.env is missing a value for $v"; exit 1; }
+        done
+
+        echo "::add-mask::$KEY_PASSWORD"
+        echo "::add-mask::$KEYSTORE_PASSWORD"
+        echo "::add-mask::$KEY_ALIAS"
+        echo "::add-mask::$KEYSTORE_B64"
+
+        printf '%s' "$KEYSTORE_B64" | tr -d '\n\r ' | base64 -d > "$RUNNER_TEMP/release.jks"
+        {
+          echo "MV_KEYSTORE_FILE=$RUNNER_TEMP/release.jks"
+          echo "MV_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+          echo "MV_KEY_ALIAS=$KEY_ALIAS"
+          echo "MV_KEY_PASSWORD=$KEY_PASSWORD"
+        } >> "$GITHUB_ENV"
+        echo "signed=true" >> "$GITHUB_OUTPUT"

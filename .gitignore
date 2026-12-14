@@ -30,3 +30,5 @@ release.jks
 /.codex
 .marketplace-keys/
 app-release/
+MV2R_KEYSTORE.env
+*.jks
