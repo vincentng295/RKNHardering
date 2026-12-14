@@ -1,0 +1,1272 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">RKNHardering</string>
+    <string name="github_repo_url">https://github.com/xtclovver/RKNHardering</string>
+    <string name="matrix_room_url">https://matrix.to/#/%23RKN_Hardering:matrix.kangel.tech</string>
+    <string name="run_check_notice">During a check, depending on enabled checks and permissions, the app may make network requests to these endpoints:\n• api.beacondb.net\n• api.ipapi.is\n• www.iplocate.io\n• api.ipquery.io\n• www.iplookup.it\n• api.ipbot.com\n• ip.mail.ru\n• api4.ipify.org\n• api6.ipify.org\n• 2ip.ru\n• ipv4-internet.yandex.net\n• ipv6-internet.yandex.net\n• api.sypexgeo.net\n• ifconfig.me\n• checkip.amazonaws.com\n• api.ipify.org\n• api-ipv4.ip.sb\n• api-ipv6.ip.sb\n\nIf split tunnel bypass, local proxy scan, or Xray API scan is enabled, the app may connect to local loopback endpoints:\n• 127.0.0.1 on selected ports\n• ::1 on selected ports\nPopular scans include ports 1080, 1081, 1443, 2080, 2081, 3067, 7890, 7891, 8080, 10085, 10808, 10809, and 12334; full scans use the configured range.\n\nIf a preset DNS resolver is selected, the app may also connect to these DNS endpoints:\n• 1.1.1.1\n• 1.0.0.1\n• 8.8.8.8\n• 8.8.4.4\n• 77.88.8.8\n• 77.88.8.1\n• cloudflare-dns.com\n• dns.google\n• common.dot.dns.yandex.net\n\nIf a custom DNS resolver is selected, the app may also connect to its user-entered IP addresses or DoH domain.\n\nIf CDN pulling is enabled, the app may additionally send HTTPS requests to these endpoints:\n• redirector.googlevideo.com\n• www.cloudflare.com\n• one.one.one.one\n• rutracker.org\n• meduza.io\n\nIf Call transport leak probe is enabled, the app may additionally send UDP/STUN requests to these endpoints:\n• stun.fitauto.ru:3478\n• stun.sberbank.ru:3478\n• stun.l.google.com:19302\n• stun1.l.google.com:19302\n• stun2.l.google.com:19302\n• stun3.l.google.com:19302\n• stun4.l.google.com:19302\n• stun.cloudflare.com:3478\n• global.stun.twilio.com:3478\n• stun.nextcloud.com:443\n• stun.sipgate.net:3478\n• stun.voip.blackberry.com:3478\n• stun.voipgate.com:3478\n• stun.antisip.com:3478\n• stun.sip.us:3478\n• stun.1und1.de:3478\n• stun.voipbuster.com:3478\n• stun.counterpath.net:3478\n• stun.ekiga.net:3478\n• stun.stunprotocol.org:3478\n• stun.schlund.de:3478\n• stun.linphone.org:3478\n\nFor proxy-assisted Telegram MTProto probing, the app may ask a local SOCKS5 proxy to connect to:\n• 149.154.167.51:443\n• 149.154.167.41:443\n\nIf ICMP spoofing detection is enabled, the app may additionally resolve and ping:\n• instagram.com\n• google.com\n\nIf update checks are enabled, the app may contact api.github.com.\n\nIf Debug diagnostics is enabled, the app can also prepare a copyable diagnostics report from the last completed scan, even when the scan finished successfully. That report is kept only in memory until you copy it. CDN pulling responses are included in that report.\n\nBy tapping "Run check", you agree that these network requests will be made from your device.\n\nThe app does not keep logs of these requests. Network access can be disabled in the app settings.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_checks">Checks</string>
+    <string name="settings_section_privacy">Privacy</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_subsection_local_scan">Local scan</string>
+    <string name="settings_subsection_network">Network</string>
+    <string name="settings_subsection_dns">DNS</string>
+    <string name="settings_cat_split_tunnel">Split tunnel bypass</string>
+    <string name="settings_cat_split_tunnel_desc">Ports &amp; probe</string>
+    <string name="settings_cat_network">Network</string>
+    <string name="settings_cat_network_desc">Requests &amp; CDN</string>
+    <string name="settings_cat_dns">DNS</string>
+    <string name="settings_cat_dns_desc">Resolver</string>
+    <string name="settings_cat_privacy">Privacy</string>
+    <string name="settings_cat_privacy_desc">IP masking</string>
+    <string name="settings_cat_appearance">Appearance</string>
+    <string name="settings_cat_appearance_desc">Theme &amp; language</string>
+    <string name="settings_cat_accessibility">Accessibility</string>
+    <string name="settings_cat_accessibility_desc">Color vision</string>
+    <string name="settings_cat_about">About</string>
+    <string name="settings_cat_about_desc">GitHub</string>
+    <string name="settings_cat_debug">Debug</string>
+    <string name="settings_cat_debug_desc">Diagnostics snapshot</string>
+    <string name="settings_group_checks">Checks</string>
+    <string name="settings_group_app">Application</string>
+    <string name="settings_group_diagnostics">Diagnostics</string>
+    <string name="settings_group_info">Information</string>
+    <string name="settings_split_tunnel">Split tunnel bypass</string>
+    <string name="settings_split_tunnel_desc">Port scanning takes a long time</string>
+    <string name="settings_tun_probe_debug">Debug diagnostics</string>
+    <string name="settings_tun_probe_debug_desc">Keeps an in-memory diagnostics snapshot from the last completed scan, including CDN pulling responses, and enables the Copy diagnostics button on the main screen.</string>
+    <string name="settings_tun_probe_mode_title">TUN probe method</string>
+    <string name="settings_tun_probe_mode_desc">Overrides the TUN public-IP probe method used during split tunnel checks.</string>
+    <string name="settings_tun_probe_mode_auto">Auto</string>
+    <string name="settings_tun_probe_mode_strict">Strict same-path</string>
+    <string name="settings_tun_probe_mode_curl">Curl-compatible</string>
+    <string name="settings_proxy_scan_title">Local proxy scan</string>
+    <string name="settings_proxy_scan_desc">Scans localhost for open SOCKS5/HTTP proxy ports.</string>
+    <string name="settings_xray_api_scan_title">Xray gRPC API scan</string>
+    <string name="settings_xray_api_scan_desc">Scans localhost for exposed Xray gRPC API ports.</string>
+    <string name="settings_clash_api_scan_title">Clash/sing-box REST API scan</string>
+    <string name="settings_clash_api_scan_desc">Scans localhost for an exposed Clash/mihomo/sing-box REST API that leaks VPN server IPs.</string>
+    <string name="settings_proxy_auth_probe">Probe local proxy authentication</string>
+    <string name="settings_proxy_auth_probe_summary">Test on-device proxies for weak credentials and UDP relay (loopback only)</string>
+    <string name="settings_port_range">Port range</string>
+    <string name="settings_port_range_desc_scans">Used by enabled localhost proxy and Xray scans.</string>
+    <string name="settings_port_popular">Popular</string>
+    <string name="settings_port_extended">Extended</string>
+    <string name="settings_port_full">Full</string>
+    <string name="settings_port_custom">Custom</string>
+    <string name="settings_network_requests">Network requests</string>
+    <string name="settings_network_requests_desc">GeoIP, IP comparison, CDN pulling, BeaconDB, call transport probe, ICMP spoofing</string>
+    <string name="settings_auto_update">Update checks</string>
+    <string name="settings_auto_update_desc">Checks api.github.com for GitHub Releases and offers to download a newer APK.</string>
+    <string name="settings_network_disable_title">Disable network requests?</string>
+    <string name="settings_network_disable_message">If disabled:\n\n• GeoIP checks will not run\n• IP address comparison via external services will be disabled\n• CDN pulling checks will be disabled\n• Geolocation via BeaconDB (cell towers/Wi-Fi) will be disabled\n• Call transport leak probing will be disabled\n• ICMP spoofing checks will be disabled\n\nOnly local checks will remain available: direct signs, indirect signs, and port scanning</string>
+    <string name="settings_cdn_pulling">CDN pulling</string>
+    <string name="settings_cdn_pulling_desc">Sends HTTPS requests to Google/YouTube redirector and Cloudflare trace endpoints.</string>
+    <string name="settings_cdn_pulling_warning_title">Enable CDN pulling?</string>
+    <string name="settings_cdn_pulling_warning_message">The app will send normal web requests to Google/YouTube, www.cloudflare.com, one.one.one.one, rutracker.org and meduza.io. These sites may see your device public IP and return short network details like country, datacenter, or proxy mode.</string>
+    <string name="settings_cdn_pulling_warning_confirm">Enable</string>
+    <string name="settings_cdn_pulling_meduza">Include meduza.io</string>
+    <string name="settings_cdn_pulling_meduza_desc">Send a request to meduza.io/cdn-cgi/trace as part of CDN pulling.</string>
+    <string name="settings_call_transport_probe">Call transport &amp; STUN probe</string>
+    <string name="settings_call_transport_probe_desc">Sends UDP/STUN requests to public STUN servers (global and Russian) and probes local SOCKS5 proxy for Telegram MTProto traffic.</string>
+    <string name="settings_network_disable_confirm">Disable</string>
+    <string name="settings_dns_resolver">DNS resolver</string>
+    <string name="settings_dns_resolver_desc">Used for GeoIP, IP Comparison, and BeaconDB. It does not change the Android system DNS and does not affect local DNS checks.</string>
+    <string name="settings_dns_mode_system">System</string>
+    <string name="settings_dns_mode_direct">Direct DNS</string>
+    <string name="settings_dns_mode_doh">DoH</string>
+    <string name="settings_dns_preset_custom">Custom</string>
+    <string name="settings_dns_preset_cloudflare">Cloudflare</string>
+    <string name="settings_dns_preset_google">Google</string>
+    <string name="settings_dns_preset_yandex">Yandex</string>
+    <string name="settings_dns_direct_servers">DNS servers</string>
+    <string name="settings_dns_direct_servers_hint">1.1.1.1, 1.0.0.1</string>
+    <string name="settings_dns_doh_url">DoH URL</string>
+    <string name="settings_dns_doh_url_hint">https://dns.google/dns-query</string>
+    <string name="settings_dns_bootstrap">Bootstrap IPs</string>
+    <string name="settings_dns_bootstrap_hint">8.8.8.8, 8.8.4.4</string>
+    <string name="settings_privacy_mode">Privacy mode</string>
+    <string name="settings_privacy_mode_desc">IP is shown as 185.22.*.*</string>
+    <string name="settings_icon_style">App icon</string>
+    <string name="settings_icon_style_classic">Classic</string>
+    <string name="settings_icon_style_new">New</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_result_display_mode">Result details</string>
+    <string name="settings_result_display_mode_simple">Simple</string>
+    <string name="settings_result_display_mode_normal">Normal</string>
+    <string name="settings_result_display_mode_advanced">Advanced</string>
+    <string name="settings_result_display_mode_simple_desc">Plain-language summaries without technical details. Applies to the next check.</string>
+    <string name="settings_result_display_mode_normal_desc">The standard result view and details. Applies to the next check.</string>
+    <string name="settings_result_display_mode_advanced_desc">Standard results with expandable technical data. Applies to the next check.</string>
+    <string name="settings_result_display_mode_simple_content_description">Simple result display mode</string>
+    <string name="settings_result_display_mode_normal_content_description">Normal result display mode</string>
+    <string name="settings_result_display_mode_advanced_content_description">Advanced result display mode</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_ru">Русский</string>
+    <string name="settings_language_fa">فارسی</string>
+    <string name="settings_language_zh">中文</string>
+    <string name="settings_color_vision_mode">Color vision mode</string>
+    <string name="settings_color_vision_preview">Status preview</string>
+    <string name="settings_color_vision_off">Off</string>
+    <string name="settings_color_vision_red_green">Red-green</string>
+    <string name="settings_color_vision_blue_yellow">Blue-yellow</string>
+    <string name="settings_color_vision_achromatopsia">Achromatopsia</string>
+    <string name="settings_color_vision_icon_changed_warning">App icon updated. On some launchers it may briefly disappear and re-appear.</string>
+    <string name="settings_color_vision_icon_change_failed">Failed to update app icon.</string>
+    <string name="settings_easter_egg_protanopia_unlocked">Protanopia icon variant unlocked.</string>
+    <string name="settings_color_vision_red_green_icon_label">Red-green icon style</string>
+    <string name="settings_color_vision_icon_deuteranopia">Deuteranopia</string>
+    <string name="settings_color_vision_icon_protanopia">Protanopia</string>
+    <string name="settings_accessibility_status_preview_content">%1$s status</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_permissions_desc">Manage app permissions</string>
+    <string name="settings_github">GitHub</string>
+    <string name="main_copy_diagnostics">Copy diagnostics</string>
+    <string name="main_diagnostics_copied">Diagnostics copied</string>
+    <string name="main_export">Export</string>
+    <string name="main_export_title">Export result</string>
+    <string name="main_export_markdown">Markdown (.md)</string>
+    <string name="main_export_json">JSON (.json)</string>
+    <string name="main_export_save_file">Save file</string>
+    <string name="main_export_copy_to_clipboard">Copy to clipboard</string>
+    <string name="main_export_copied">Export copied</string>
+    <string name="main_export_saved">Export saved</string>
+    <string name="main_export_failed">Failed to save export</string>
+    <string name="settings_github_desc">xtclovver/RKNHardering</string>
+    <string name="settings_matrix">Matrix</string>
+    <string name="settings_matrix_desc">RKN_Hardering:matrix.kangel.tech</string>
+    <string name="telegram_group_url">https://t.me/RKNHardering</string>
+    <string name="settings_telegram">Telegram</string>
+    <string name="settings_telegram_desc">@RKNHardering</string>
+    <string name="settings_port_range_from">From</string>
+    <string name="settings_port_range_to">To</string>
+
+    <string name="main_subtitle">VPN/Proxy self-check</string>
+    <string name="main_run_check">Run check</string>
+    <string name="main_run_check_again">Run check again</string>
+    <string name="main_stop_check">Stop</string>
+    <string name="main_card_geo_ip" translatable="false">GeoIP</string>
+    <string name="main_card_ip_comparison">IP comparison</string>
+    <string name="main_card_cdn_pulling">CDN pulling</string>
+    <string name="main_card_direct_signs">Direct signs</string>
+    <string name="main_card_indirect_signs">Indirect signs</string>
+    <string name="main_card_call_transport">STUN servers</string>
+    <string name="main_card_call_transport_status_baseline">Responded</string>
+    <string name="main_card_call_transport_status_no_signal">No response</string>
+    <string name="main_card_call_transport_status_needs_review">Needs review</string>
+    <string name="main_card_call_transport_status_unsupported">Unsupported</string>
+    <string name="main_card_call_transport_status_error">Error</string>
+    <string name="main_card_call_transport_path_active">Active network</string>
+    <string name="main_card_call_transport_path_underlying">Underlying network</string>
+    <string name="main_card_call_transport_path_proxy">Local proxy</string>
+    <string name="main_card_call_transport_header">%1$s · %2$s · %3$s</string>
+    <string name="main_card_call_transport_reason_no_response">No STUN response</string>
+    <string name="main_card_call_transport_reason_telegram_dc_unreachable">Telegram DC is unreachable through the local SOCKS5 proxy</string>
+    <string name="main_card_call_transport_reason_targets_unavailable">Targets for this check are unavailable</string>
+    <string name="main_card_call_transport_stun_group_global">Global STUN</string>
+    <string name="main_card_call_transport_stun_group_ru">RU STUN</string>
+    <string name="ip_channels_title">IP channels</string>
+    <string name="ip_channels_channel_direct">Direct</string>
+    <string name="ip_channels_channel_vpn">VPN</string>
+    <string name="ip_channels_channel_proxy">Proxy</string>
+    <string name="ip_channels_channel_cdn">CDN</string>
+    <string name="ip_channels_target_ru">RU</string>
+    <string name="ip_channels_target_non_ru">Non-RU</string>
+    <string name="ip_channels_flag_cross_channel_mismatch">Cross-channel mismatch detected</string>
+    <string name="ip_channels_flag_warp_like_behavior">WARP-like behavior detected</string>
+    <string name="ip_channels_flag_geo_country_mismatch">Geo-country mismatch</string>
+    <string name="ip_channels_flag_probe_target_divergence">Probe-target divergence</string>
+    <string name="ip_channels_flag_probe_target_direct_divergence">Probe-target direct divergence</string>
+    <string name="ip_channels_flag_channel_conflict">Channel conflict: %1$s</string>
+    <string name="ip_channels_flag_needs_review">Needs review</string>
+    <string name="main_card_call_transport_stun_responded">%1$d of %2$d responded</string>
+    <string name="main_card_call_transport_stun_none_responded">No response</string>
+    <string name="main_card_call_transport_stun_ipv4">IPv4</string>
+    <string name="main_card_call_transport_stun_ipv6">IPv6</string>
+    <string name="main_card_call_transport_stun_no_response">No response</string>
+    <string name="main_card_call_transport_stun_error">Error</string>
+    <string name="main_card_icmp_spoofing">ICMP spoofing β</string>
+    <string name="main_card_location_signals">Location signals</string>
+    <string name="main_card_native_signs">Native signs</string>
+    <string name="main_verdict_details">Details</string>
+
+    <string name="main_perm_title">Additional permission</string>
+    <string name="main_perm_allow">Allow</string>
+    <string name="main_perm_skip">Skip</string>
+    <string name="main_perm_all_granted">All permissions are already granted</string>
+    <string name="main_perm_blocked">Permission is blocked. Open the app settings.</string>
+    <string name="main_perm_rationale">For a more accurate check, the app needs additional permissions.\n\nThey are used to read cell tower identifiers and perform geolocation lookups via BeaconDB.\n\n%s\n\nWithout these permissions, the check will still run, but some location signals, Wi-Fi scanning, and dual-SIM diagnostics will be unavailable.</string>
+    <string name="main_perm_rationale_wifi_13">On Android 13+, the app also requests access to nearby Wi-Fi devices to discover nearby Wi-Fi access points.</string>
+    <string name="main_perm_rationale_wifi">The app also uses Wi-Fi scanning to discover nearby access points.</string>
+    <string name="main_perm_rationale_phone_state">The app also requests phone state access to read active SIM subscriptions for dual-SIM diagnostics.</string>
+
+    <string name="main_check_running">Check in progress. Cards update live as data arrives.</string>
+    <string name="main_check_stopped">Check stopped</string>
+    <string name="main_status_cancelled">Cancelled</string>
+    <string name="main_status_stopped">Stopped</string>
+
+    <string name="main_loading_status_scanning">Scanning</string>
+    <string name="main_loading_status_checking">Checking</string>
+    <string name="main_loading_status_progress" translatable="false">%1$s%2$s</string>
+
+    <string name="main_preview_geo_ip">Country, ASN, and hosting indicators will be checked.</string>
+    <string name="main_preview_ip_comparison">The public IP will be compared through multiple independent services.</string>
+    <string name="main_preview_cdn_pulling">It will be checked what blocked or CDN-backed endpoints return about your network.</string>
+    <string name="main_preview_direct">A search for direct signs of VPNs, proxies, and installed clients will be performed.</string>
+    <string name="main_preview_indirect">Interfaces, DNS, routes, and local technical signals will be checked.</string>
+    <string name="main_preview_native_signs">Native interfaces, routes, and low-level library signals will be checked.</string>
+    <string name="main_preview_call_transport">STUN server responses and call transport leak signals will be checked.</string>
+    <string name="main_preview_icmp">Blocked and control hosts will be resolved and pinged through the active route.</string>
+    <string name="main_preview_rtt_triangulation">Local and foreign services will be pinged to compare round-trip latency.</string>
+    <string name="main_preview_location">Carrier, cell tower, and nearby Wi-Fi signals will be collected.</string>
+    <string name="main_preview_bypass">A search for local split tunnel bypasses and available proxy endpoints will be performed.</string>
+    <string name="main_preview_domain_reachability">Configured domains will be tested for DPI-level blocking via DNS, TCP, and TLS handshake.</string>
+
+    <string name="main_loading_geo_ip">Checking country, ASN, and hosting indicators.</string>
+    <string name="main_loading_ip_comparison">Comparing the public IP through multiple independent services.</string>
+    <string name="main_loading_cdn_pulling">Checking what blocked or CDN-backed endpoints return about your network.</string>
+    <string name="main_loading_icmp">Resolving and pinging blocked and control hosts through the active route.</string>
+    <string name="main_loading_rtt_triangulation">Pinging local and foreign services to compare round-trip latency.</string>
+    <string name="main_loading_direct">Looking for direct signs of VPNs, proxies, and installed clients.</string>
+    <string name="main_loading_indirect">Checking interfaces, DNS, routes, and local technical signals.</string>
+    <string name="main_loading_native_signs">Checking native interfaces, routes, and low-level library signals.</string>
+    <string name="main_loading_call_transport">Checking STUN server responses and call transport leak signals.</string>
+    <string name="main_loading_location">Collecting carrier, cell tower, and nearby Wi-Fi signals.</string>
+    <string name="main_loading_bypass">Looking for local split tunnel bypasses and available proxy endpoints.</string>
+    <string name="main_loading_domain_reachability">Testing domain accessibility through DNS, TCP, and TLS handshake.</string>
+
+    <string name="main_stopped_scan">Scanning was stopped before this stage completed.</string>
+    <string name="main_stopped_check">This stage was stopped before completion.</string>
+
+    <string name="main_card_status_detected">Detected</string>
+    <string name="main_card_status_error">Error</string>
+    <string name="main_card_status_needs_review">Needs review</string>
+    <string name="main_card_status_clean">Clean</string>
+
+    <string name="main_verdict_not_detected">Bypass not detected</string>
+    <string name="main_verdict_needs_review">Needs additional review</string>
+    <string name="main_verdict_detected">Bypass detected</string>
+
+    <string name="main_verdict_section_meaning">What this means</string>
+    <string name="main_verdict_section_discovered">What was discovered</string>
+    <string name="main_verdict_section_reasons">Why this verdict was reached</string>
+
+    <string name="main_verdict_hide_details">Hide details</string>
+
+    <string name="main_ipv6_error_ignored">IPv6 error ignored: </string>
+    <string name="main_ip_comparison_ipv4_unavailable">IPv4: n/a</string>
+
+    <string name="settings_port_range_preview_proxy_xray">Localhost ports to scan for proxy and Xray API: %1$s (%2$s)</string>
+    <string name="settings_port_range_preview_proxy_only">Localhost ports to scan for proxy: %1$s (%2$s)</string>
+    <string name="settings_port_range_preview_xray_only">Localhost ports to scan for Xray API: %1$s (%2$s)</string>
+    <string name="settings_port_range_preview_disabled">Local proxy and Xray scans are disabled.</string>
+    <string name="settings_port_range_start_default" translatable="false">1024</string>
+    <string name="settings_port_range_end_default" translatable="false">65535</string>
+    <plurals name="settings_port_word">
+        <item quantity="one">%1$s port</item>
+        <item quantity="other">%1$s ports</item>
+    </plurals>
+
+    <!-- VerdictNarrative: ExposureStatus labels -->
+    <string name="narrative_exposure_remote_endpoint">Remote endpoint discovered</string>
+    <string name="narrative_exposure_public_ip">Only public IP discovered</string>
+    <string name="narrative_exposure_local_proxy">Only local proxy/API found</string>
+    <string name="narrative_exposure_technical_signal">Only technical network signals found</string>
+    <string name="narrative_exposure_insufficient">No server data collected</string>
+
+    <!-- VerdictNarrative: explanation base -->
+    <string name="narrative_explanation_detected">The automated check considers the bypass confirmed.</string>
+    <string name="narrative_explanation_needs_review">The automated check is not enough for a clear conclusion.</string>
+    <string name="narrative_explanation_not_detected">The check did not find convincing signs of a bypass.</string>
+
+    <!-- VerdictNarrative: explanation exposure -->
+    <string name="narrative_explanation_exposure_remote">The local Xray API exposed a remote endpoint address.</string>
+    <string name="narrative_explanation_exposure_public_ip">Only the public egress IP was visible, not the final server address.</string>
+    <string name="narrative_explanation_exposure_local_proxy">Only a local proxy/API on the device was visible, without the remote endpoint address.</string>
+    <string name="narrative_explanation_exposure_technical">Only technical network and routing signals were available, without a server address.</string>
+    <string name="narrative_explanation_exposure_insufficient">Neither a server address nor a public IP could be obtained.</string>
+
+    <!-- VerdictNarrative: meaning rows -->
+    <string name="narrative_meaning_detected">A red verdict means the automated check collected enough signs of a bypass.</string>
+    <string name="narrative_meaning_needs_review">A yellow verdict means signals exist, but they need manual verification.</string>
+    <string name="narrative_meaning_not_detected">A green verdict means no decisive bypass signals were found.</string>
+    <string name="narrative_meaning_exposure_remote">An actual remote endpoint address was obtained, not just a public IP.</string>
+    <string name="narrative_meaning_exposure_public_ip">A public IP and a final server address are not the same: internet services only see the egress IP, which may be just an exit point.</string>
+    <string name="narrative_meaning_exposure_local_proxy">A local proxy/API indicates an on-device bypass mechanism, but does not reveal the remote server by itself.</string>
+    <string name="narrative_meaning_exposure_technical">Technical signals confirm network behavior, but do not reveal the remote endpoint address.</string>
+    <string name="narrative_meaning_exposure_insufficient">With the current data, it is not possible to tell whether the app learned the bypass server address.</string>
+
+    <!-- VerdictNarrative: discovered row labels -->
+    <string name="narrative_label_exposure_level">Exposure level</string>
+    <string name="narrative_label_xray_api">Local Xray API</string>
+    <string name="narrative_label_remote_endpoint">Remote endpoint</string>
+    <string name="narrative_label_remote_endpoint_extra">Additional remote endpoint</string>
+    <string name="narrative_label_local_proxy">Local proxy</string>
+    <string name="narrative_label_owner_app">Owner app</string>
+    <string name="narrative_label_vpn_network_ip">IP via VPN Network</string>
+    <string name="narrative_label_real_ip">IP outside VPN</string>
+    <string name="narrative_label_direct_ip">Direct public IP</string>
+    <string name="narrative_label_proxy_ip">Public IP via proxy</string>
+    <string name="narrative_label_checkers_ip">IP from external checkers</string>
+    <string name="narrative_label_ru_checkers_ip">IP from RU checkers</string>
+    <string name="narrative_label_non_ru_checkers_ip">IP from non-RU checkers</string>
+    <string name="narrative_label_geo_ip">IP from GeoIP</string>
+    <string name="narrative_label_call_transport">Call transport</string>
+    <string name="narrative_label_call_transport_path">Call transport path</string>
+    <string name="narrative_label_call_transport_target">Call transport target</string>
+    <string name="narrative_label_call_transport_public_ip">Call transport public IP</string>
+    <string name="narrative_label_call_transport_mapped_ip">Call transport mapped IP</string>
+    <string name="narrative_value_call_transport_direct_udp_stun">direct UDP STUN</string>
+    <string name="narrative_value_call_transport_proxy_assisted_telegram">proxy-assisted Telegram TCP</string>
+    <string name="narrative_value_call_transport_proxy_assisted_udp_stun">proxy-assisted UDP STUN</string>
+
+    <!-- VerdictNarrative: reason rows -->
+    <string name="narrative_reason_xray_api">A local Xray API was found on the device.</string>
+    <string name="narrative_reason_split_tunnel">The direct IP and the IP via the local proxy differ.</string>
+    <string name="narrative_reason_vpn_gateway_leak">With VPN active, the app was able to access the non-VPN network.</string>
+    <string name="narrative_reason_vpn_network_binding">The app was able to use the VPN Network object separately from the regular network.</string>
+    <string name="narrative_reason_bypass_unconfirmed">A local proxy was found, but the bypass was not automatically confirmed.</string>
+    <string name="narrative_reason_ip_comparison_detected">RU and non-RU IP checkers returned different public IPs.</string>
+    <string name="narrative_reason_ip_comparison_review">External IP checkers responded incompletely or inconsistently.</string>
+    <string name="narrative_reason_geo_location_conflict">Location signals point to Russia, while GeoIP points to an external address.</string>
+    <string name="narrative_reason_geo_foreign">GeoIP indicates an external or suspicious address.</string>
+    <string name="narrative_reason_direct_signs">Direct signs of a local proxy/VPN were found.</string>
+    <string name="narrative_reason_indirect_signs">Indirect signs of tunneling, routing changes, or DNS replacement were found.</string>
+    <string name="narrative_reason_call_transport_signal">A call transport endpoint responded and exposed mapped/public network data.</string>
+    <string name="narrative_reason_icmp_signal">ICMP reachability or RTT looked inconsistent with a normal Russian route.</string>
+    <string name="narrative_reason_fallback_detected">The verdict is based on a combination of multiple check signals.</string>
+    <string name="narrative_reason_fallback_review">Signals are partial or contradictory, so manual review is needed.</string>
+    <string name="narrative_reason_fallback_clean">No decisive bypass signals were found.</string>
+
+    <string name="narrative_home_routed_roaming_confirmed">A foreign SIM (%1$s, %2$s) is connected via a Russian visited network. The public IP belongs to the home operator\'s ASN, which is normal home-routed roaming and not a bypass.</string>
+    <string name="narrative_home_routed_roaming_confirmed_country">A foreign SIM (%1$s) is connected via a Russian visited network. The public IP belongs to the home operator\'s ASN, which is normal home-routed roaming and not a bypass.</string>
+    <string name="narrative_home_routed_roaming_likely">A foreign SIM (%1$s, %2$s) is connected via a Russian visited network. The data session likely exits via the home country, which can look like a bypass.</string>
+    <string name="narrative_home_routed_roaming_likely_country">A foreign SIM (%1$s) is connected via a Russian visited network. The data session likely exits via the home country, which can look like a bypass.</string>
+    <string name="narrative_home_routed_roaming_generic">A foreign SIM is connected via a Russian visited network. The data session may legitimately exit abroad (home-routed roaming).</string>
+
+    <string name="whitelist_warning_banner" tools:ignore="MissingTranslation">You are scanning under operator whitelist mode — result may be distorted</string>
+    <string name="narrative_whitelist_note" tools:ignore="MissingTranslation">Scan performed under operator whitelist mode — results may be incomplete</string>
+
+    <!-- Checker strings -->
+    <string name="checker_yes">yes</string>
+    <string name="checker_no">no</string>
+    <string name="checker_proxy_owner_suffix"> (owner: %1$s)</string>
+    <string name="checker_proxy_owner_single">%1$s (%2$s, uid %3$d)</string>
+    <string name="checker_proxy_owner_named_uid">%1$s (uid %2$d)</string>
+    <string name="checker_proxy_owner_shared">uid %1$d: %2$s</string>
+    <string name="checker_proxy_owner_uid_only">uid %1$d</string>
+    <string name="checker_proxy_owner_unresolved">unresolved</string>
+    <string name="checker_proxy_owner_ambiguous">ambiguous</string>
+
+    <!-- GeoIpChecker -->
+    <string name="checker_geo_error_no_provider">No GeoIP provider returned data</string>
+    <string name="checker_geo_error_fetch">Could not fetch GeoIP data: %1$s</string>
+    <string name="checker_geo_info_ip">IP: %1$s</string>
+    <string name="checker_geo_info_country">Country: %1$s (%2$s)</string>
+    <string name="checker_geo_info_isp">ISP: %1$s</string>
+    <string name="checker_geo_info_org">Organization: %1$s</string>
+    <string name="checker_geo_info_asn">ASN: %1$s</string>
+    <string name="checker_geo_foreign_ip_yes">IP outside Russia: yes (%1$s)</string>
+    <string name="checker_geo_foreign_ip_no">IP outside Russia: no</string>
+    <string name="checker_geo_hosting_prefix">IP belongs to a hosting provider: %1$s</string>
+    <string name="checker_geo_proxy_db">IP is listed in known proxy/VPN databases: %1$s</string>
+
+    <!-- IpComparisonChecker -->
+    <string name="checker_ip_comp_ru_checkers">RU checkers</string>
+    <string name="checker_ip_comp_non_ru_checkers">Non-RU checkers</string>
+    <string name="checker_ip_comp_summary_detected">RU and non-RU checkers returned different IPs: %1$s and %2$s</string>
+    <string name="checker_ip_comp_summary_family_mismatch">RU and non-RU checkers returned addresses from different families: %1$s and %2$s</string>
+    <string name="checker_ip_comp_summary_raw_mismatch">IPs differ, but the data is incomplete: %1$s and %2$s</string>
+    <string name="checker_ip_comp_summary_ipv4_only">All responding IPv4 checkers returned the same IP: %1$s</string>
+    <string name="checker_ip_comp_summary_all_same">All checkers returned the same IP: %1$s</string>
+    <string name="checker_ip_comp_summary_no_response">No IP checker returned a response</string>
+    <string name="checker_ip_comp_summary_incomplete">Comparison is incomplete: some checkers did not respond</string>
+    <string name="checker_ip_comp_status_has_response">Has response</string>
+    <string name="checker_ip_comp_status_no_response">No response</string>
+    <string name="checker_ip_comp_status_ipv6_ignored">IPv6 ignored</string>
+    <string name="checker_ip_comp_status_ipv4_ipv6">IPv4/IPv6</string>
+    <string name="checker_ip_comp_status_mismatch">Mismatch</string>
+    <string name="checker_ip_comp_status_match">Match</string>
+    <string name="checker_ip_comp_single_ip">IP: %1$s</string>
+    <string name="checker_ip_comp_single_error">Error: %1$s</string>
+    <string name="checker_ip_comp_single_no_answer">Service did not respond</string>
+    <string name="checker_ip_comp_no_ip_returned">No service returned an IP</string>
+    <string name="checker_ip_comp_ipv6_ignored_no_ipv4">IPv6 errors were ignored, but there is no valid IPv4 response</string>
+    <string name="checker_ip_comp_mixed_families">Services returned addresses from different families: %1$s</string>
+    <string name="checker_ip_comp_different_ips">Services returned different IPs: %1$s</string>
+    <string name="checker_ip_comp_all_same">All responding services in the group returned IP %1$s</string>
+    <string name="checker_ip_comp_ipv6_ignored_suffix">; IPv6 errors ignored: %1$d</string>
+
+    <!-- CdnPullingChecker -->
+    <string name="checker_cdn_pulling_summary_error">None of the CDN targets returned usable data</string>
+    <string name="checker_cdn_pulling_summary_mixed_ips">Different CDN targets exposed different IPs: %1$s</string>
+    <string name="checker_cdn_pulling_summary_detected_full">All CDN targets exposed the same IP: %1$s</string>
+    <string name="checker_cdn_pulling_summary_detected_partial">%2$d of %3$d CDN targets responded and exposed IP %1$s</string>
+    <string name="checker_cdn_pulling_summary_detected_no_ip">%1$d of %2$d CDN targets returned trace data, but not all responses included an IP</string>
+    <string name="checker_cdn_pulling_error_unrecognized">Response format is not recognized</string>
+    <string name="checker_cdn_pulling_error_tls_certificate">Could not verify the TLS certificate chain. Possible causes: HTTPS interception, a wrong DNS answer, or an outdated Android CA store.</string>
+    <string name="checker_cdn_pulling_error_details">Details: %1$s</string>
+
+    <!-- DirectSignsChecker -->
+    <string name="checker_direct_category_name">Direct signs</string>
+    <string name="checker_direct_no_active_network">No active network found</string>
+    <string name="checker_direct_caps_unavailable">NetworkCapabilities unavailable</string>
+    <string name="checker_direct_transport_vpn">TRANSPORT_VPN: %1$s</string>
+    <string name="checker_direct_detected">detected</string>
+    <string name="checker_direct_not_detected">not detected</string>
+    <string name="checker_direct_flag_is_vpn">IS_VPN flag found in capabilities</string>
+    <string name="checker_direct_vpn_transport_info">VpnTransportInfo found in transport info</string>
+    <string name="checker_direct_vpn_type">VPN transport type: %1$s</string>
+    <string name="checker_direct_http_proxy">HTTP proxy</string>
+    <string name="checker_direct_socks_proxy">SOCKS proxy</string>
+    <string name="checker_direct_proxy_not_configured">%1$s: not configured</string>
+    <string name="checker_direct_proxy_endpoint">%1$s: %2$s:%3$s</string>
+    <string name="checker_direct_proxy_known_port">%1$s uses known port %2$s</string>
+    <string name="checker_direct_proxy_no_valid_port">%1$s: host found without a valid port</string>
+    <string name="checker_direct_proxyinfo_default">ProxyInfo default proxy</string>
+    <string name="checker_direct_proxyinfo_network">ProxyInfo on network %1$s</string>
+    <string name="checker_direct_proxyinfo_unknown_interface">unknown interface</string>
+    <string name="checker_direct_proxyinfo_network_scan">ProxyInfo on tracked networks</string>
+    <string name="checker_direct_proxyinfo_details">%1$s: %2$s</string>
+    <string name="checker_direct_proxyinfo_invalid">%1$s: invalid proxy profile</string>
+    <string name="checker_direct_proxyinfo_unavailable">%1$s: ProxyInfo check unavailable (%2$s)</string>
+    <string name="checker_direct_proxyinfo_network_none">ProxyInfo on tracked networks: not detected</string>
+    <string name="checker_direct_per_app_vpn_excluded" tools:ignore="MissingTranslation">App is excluded from active per-app VPN (tun0 present but not accessible to this app)</string>
+
+    <!-- IndirectSignsChecker -->
+    <string name="checker_indirect_category_name">Indirect signs</string>
+    <string name="checker_indirect_capability_not_vpn">Capability NOT_VPN: %1$s</string>
+    <string name="checker_indirect_present">present</string>
+    <string name="checker_indirect_absent_suspicious">absent (suspicious)</string>
+    <string name="checker_indirect_no_vpn_interfaces">VPN interfaces (tun/tap/wg/ppp or confirmed IPsec): none detected</string>
+    <string name="checker_indirect_vpn_interface_found">VPN interface detected: %1$s</string>
+    <string name="checker_indirect_interface_error">Error while checking interfaces: %1$s</string>
+    <string name="checker_indirect_mtu_anomaly">MTU anomaly: %1$s MTU=%2$d (&lt; 1500)</string>
+    <string name="checker_indirect_mtu_no_anomalies">MTU: no anomalies detected</string>
+    <string name="checker_indirect_mtu_error">Error while checking MTU: %1$s</string>
+    <string name="checker_indirect_ipsec_classification">IPsec network %1$s: %2$s</string>
+    <string name="checker_indirect_ipsec_capabilities">Capabilities %1$s: NOT_VPN=%2$s, TRANSPORT_VPN=%3$s, IMS=%4$s, EIMS=%5$s, MMTEL=%6$s</string>
+    <string name="checker_indirect_ipsec_class_confirmed_vpn">confirmed VPN tunnel</string>
+    <string name="checker_indirect_ipsec_class_carrier_ims">carrier IMS / not a VPN</string>
+    <string name="checker_indirect_ipsec_class_unknown">unknown IPsec tunnel</string>
+    <string name="checker_indirect_default_route_standard">Default route: %1$s (standard)</string>
+    <string name="checker_indirect_default_route_nonstandard">Default route via a non-standard interface: %1$s</string>
+    <string name="checker_indirect_dedicated_routes">Dedicated routes via VPN/non-standard interface: %1$s</string>
+    <string name="checker_indirect_proc_default_route_standard">Default route (/proc/net/route): %1$s (standard)</string>
+    <string name="checker_indirect_proc_default_route_nonstandard">Default route (/proc/net/route) via a non-standard interface: %1$s</string>
+    <string name="checker_indirect_split_tunnel_routes">Routing indicates split tunneling: both direct and tunnel routes are visible</string>
+    <string name="checker_indirect_gateway_route_unavailable">Gateway route: could not assess via Android API</string>
+    <string name="checker_indirect_routing_no_anomalies">Routing: no anomalies detected</string>
+    <string name="checker_indirect_dns_no_active_network">DNS: no active network found</string>
+    <string name="checker_indirect_dns_servers_not_found">DNS servers: none detected</string>
+    <string name="checker_indirect_dns_localhost">DNS points to localhost: %1$s (typical for VPN/local proxy)</string>
+    <string name="checker_indirect_dns_inherited_private">DNS: %1$s (inherited from the same private subnet as the main network)</string>
+    <string name="checker_indirect_dns_private">DNS in a private subnet: %1$s</string>
+    <string name="checker_indirect_dns_private_changed">DNS in a private subnet: %1$s (differs from the underlying network)</string>
+    <string name="checker_indirect_dns_replaced_vpn">DNS was replaced while VPN is active: %1$s</string>
+    <string name="checker_indirect_dns_source_unknown">DNS: %1$s (source could not be matched to the underlying network)</string>
+    <string name="checker_indirect_dns_plain">DNS: %1$s</string>
+    <string name="checker_indirect_dns_link_local">DNS: %1$s (link-local)</string>
+    <string name="checker_indirect_proxy_tool_installed">Proxy utility installed: %1$s (%2$s)</string>
+    <string name="checker_indirect_local_listener">Local listener on proxy port: %1$s:%2$d/%3$s</string>
+    <string name="checker_indirect_many_localhost_listeners">Multiple localhost listeners detected on high ports: %1$d</string>
+    <string name="checker_indirect_no_proxy_technical">Additional technical proxy signs: none detected</string>
+    <string name="checker_indirect_limited_checks">Checks for processes, iptables/pf, and system certificates are limited without root/privileged access</string>
+    <string name="checker_indirect_dumpsys_vpn_unavailable">dumpsys vpn_management: unavailable</string>
+    <string name="checker_indirect_dumpsys_vpn_none">dumpsys vpn_management: no active VPNs</string>
+    <string name="checker_indirect_dumpsys_vpn_line">VPN management: %1$s</string>
+    <string name="checker_indirect_dumpsys_vpn_error">dumpsys vpn_management: %1$s</string>
+    <string name="checker_indirect_dumpsys_service_unavailable">dumpsys activity services VpnService: unavailable</string>
+    <string name="checker_indirect_dumpsys_service_none">Active VpnService instances: none detected</string>
+    <string name="checker_indirect_dumpsys_service_active">VpnService active: %1$s</string>
+    <string name="checker_indirect_dumpsys_service_error">dumpsys activity services: %1$s</string>
+
+    <!-- BypassChecker -->
+    <string name="checker_bypass_progress_port_scan_phase">Port scan</string>
+    <string name="checker_bypass_progress_port_scan_detail">Looking for open proxies on localhost&#8230;</string>
+    <string name="checker_bypass_progress_popular_ports">Popular ports</string>
+    <string name="checker_bypass_progress_full_scan">Full scan</string>
+    <string name="checker_bypass_progress_port_detail">Port %1$d (%2$d%%)</string>
+    <string name="checker_bypass_progress_xray_detail">Looking for a gRPC API on localhost&#8230;</string>
+    <string name="checker_bypass_progress_clash_detail">Looking for a Clash/sing-box REST API on localhost&#8230;</string>
+    <string name="checker_bypass_progress_underlying_detail">Checking access to the non-VPN network&#8230;</string>
+    <string name="checker_bypass_progress_ip_phase">IP check</string>
+    <string name="checker_bypass_progress_ip_detail">Obtaining the direct IP and the IP via proxy&#8230;</string>
+    <string name="checker_bypass_progress_mtproto_detail">Checking Telegram DC via proxy&#8230;</string>
+    <string name="checker_bypass_ip_unavailable">unavailable</string>
+    <string name="checker_bypass_direct_ip">Direct IP: %1$s</string>
+    <string name="checker_bypass_proxy_ip">IP via proxy: %1$s</string>
+    <string name="checker_bypass_split_confirmed">Per-app split bypass: confirmed (IPs differ)</string>
+    <string name="checker_bypass_proxy_weak_auth">Local SOCKS5 proxy %1$s accepts weak credentials</string>
+    <string name="checker_bypass_proxy_udp_associate">Local SOCKS5 proxy %1$s allows UDP ASSOCIATE without auth</string>
+    <string name="checker_bypass_split_disabled">Per-app split is disabled: IPs match</string>
+    <string name="checker_bypass_auth_required">Proxy requires authentication: bypass status unconfirmed</string>
+    <string name="checker_bypass_mtproto_reachable">MTProto proxy: Telegram DC is reachable via %1$s -&gt; %2$s</string>
+    <string name="checker_bypass_mtproto_unreachable">MTProto probe: Telegram DC is unreachable via proxy</string>
+    <string name="checker_bypass_no_open_proxy">Open proxies on localhost: none detected</string>
+    <string name="checker_bypass_open_proxy">Open %1$s proxy: %2$s</string>
+    <string name="checker_bypass_open_proxy_review_suffix"> (requires bypass confirmation)</string>
+    <string name="checker_bypass_no_xray">Xray gRPC API: not found</string>
+    <string name="checker_bypass_xray_api">Xray gRPC API: %1$s</string>
+    <string name="checker_bypass_xray_api_stats_only">Xray gRPC StatsService: %1$s</string>
+    <string name="checker_bypass_xray_handler_unavailable">HandlerService/ListOutbounds is unavailable; outbound addresses were not exposed.</string>
+    <string name="checker_bypass_xray_stats_sample">StatsService counters: %1$s</string>
+    <string name="checker_bypass_no_clash_api">Clash/sing-box REST API: not found</string>
+    <string name="checker_bypass_clash_api">Clash/sing-box REST API at %1$s</string>
+    <string name="checker_bypass_clash_leak">Leaked VPN server IP: %1$s</string>
+    <plurals name="checker_bypass_extra_outbounds">
+        <item quantity="one">&#160;&#160;&#8230;%1$d more outbound</item>
+        <item quantity="other">&#160;&#160;&#8230;%1$d more outbounds</item>
+    </plurals>
+    <string name="checker_bypass_vpn_not_active">Underlying network: VPN is not active, the check is not required</string>
+    <string name="checker_bypass_vpn_network_binding">VPN network binding: the app can reach both the default non-VPN path and VPN Network (VPN IP: %1$s, default IP: %2$s)</string>
+    <string name="checker_bypass_tun_probe_success">TUN active probe: IP %1$s</string>
+    <string name="checker_bypass_tun_probe_success_direct">TUN active probe, direct: IP %1$s</string>
+    <string name="checker_bypass_tun_probe_success_proxy">TUN active probe, proxy: IP %1$s</string>
+    <string name="checker_bypass_tun_probe_success_direct_target">TUN active probe, %1$s, direct: IP %2$s</string>
+    <string name="checker_bypass_tun_probe_success_proxy_target">TUN active probe, %1$s, via proxy: IP %2$s</string>
+    <string name="checker_bypass_tun_probe_success_transport_only">TUN active probe: IP %1$s</string>
+    <string name="checker_bypass_tun_probe_success_curl_compatible">TUN active probe: IP %1$s</string>
+    <string name="checker_bypass_tun_probe_failure">TUN active probe: a request via VPN Network is unavailable (the interface is blocked or filtered)</string>
+    <string name="checker_bypass_tun_probe_failure_reason">TUN active probe: a request via VPN Network failed (%1$s)</string>
+    <string name="checker_bypass_tun_probe_dns_mismatch">TUN active probe: strict same-path failed (%1$s), but the curl-compatible transport-only path succeeded; DNS path mismatch is likely</string>
+    <string name="checker_bypass_tun_probe_dns_mismatch_curl_compatible">TUN active probe: strict same-path failed (%1$s), but the curl-compatible path succeeded; DNS path mismatch is likely</string>
+    <string name="checker_bypass_default_non_vpn_ip">Default non-VPN IP: %1$s</string>
+    <string name="checker_bypass_underlying_unreachable">Underlying network: the non-VPN network is unavailable (full tunnel)</string>
+    <string name="checker_bypass_underlying_unreachable_reason">Underlying network: the non-VPN network is unavailable (%1$s)</string>
+    <string name="checker_bypass_gateway_leak">VPN gateway leak: the app can bypass the VPN tunnel (VPN IP: %1$s, real IP: %2$s)</string>
+    <string name="checker_bypass_underlying_same_ip">The underlying network is reachable, but the IP matches the VPN%1$s: split tunnel not confirmed</string>
+    <string name="checker_bypass_compare_family_mismatch">Split tunnel comparison returned different IP families (VPN IP: %1$s, non-VPN IP: %2$s): manual review is needed</string>
+    <string name="checker_bypass_compare_incomplete">Split tunnel comparison is incomplete (VPN IP: %1$s, non-VPN IP: %2$s): manual review is needed</string>
+    <string name="checker_bypass_transport_only_used">Split tunnel comparison used a curl-compatible transport-only fallback for: %1$s</string>
+    <string name="checker_bypass_curl_compatible_used">Split tunnel comparison used a curl-compatible fallback for: %1$s</string>
+    <string name="checker_bypass_transport_only_vpn_path">VPN path</string>
+    <string name="checker_bypass_transport_only_underlying_path">underlying path</string>
+    <string name="checker_tun_probe_debug_summary">%1$s debug: effective mode %2$s, selected mode %3$s, strict %4$s, curl-compatible %5$s, dnsPathMismatch %6$s</string>
+    <string name="checker_tun_probe_path_vpn">VPN path</string>
+    <string name="checker_tun_probe_path_underlying">underlying path</string>
+    <string name="checker_tun_probe_mode_none">none</string>
+    <string name="checker_tun_probe_status_succeeded">succeeded</string>
+    <string name="checker_tun_probe_status_failed">failed</string>
+    <string name="checker_tun_probe_status_skipped">skipped</string>
+
+    <!-- InstalledVpnAppDetector -->
+    <string name="checker_vpn_known_apps_none">Known VPN/Proxy apps and VpnService providers: none detected</string>
+    <string name="checker_vpn_installed_app">Installed app: %1$s (%2$s)</string>
+    <string name="checker_vpn_installed_app_by_name">Installed app with "VPN" in name: %1$s (%2$s)</string>
+    <string name="checker_vpn_declares_service">App declares VpnService: %1$s (%2$s)</string>
+
+    <!-- Redesign: main screen -->
+    <string name="verdict_label">Verdict</string>
+    <string name="verdict_title_clean">No bypass detected</string>
+    <string name="verdict_title_review">Needs review</string>
+    <string name="verdict_title_detected">Bypass detected</string>
+    <string name="verdict_title_idle">Check not started</string>
+    <string name="verdict_subtitle_idle">Run the check to see the verdict</string>
+    <string name="verdict_subtitle_running">Check in progress\u2026</string>
+    <string name="verdict_subtitle_done">Completed \u00b7 %1$d categories</string>
+    <string name="section_check_details">Check details</string>
+    <string name="privacy_footer_text">Check runs locally \u00b7 network endpoints listed</string>
+    <string name="privacy_footer_action">What\u2019s this?</string>
+    <string name="tile_hint_placeholder">\u2014</string>
+    <string name="tile_hint_loading">Checking\u2026</string>
+    <string name="tile_hint_stopped">Stopped</string>
+    <string name="tile_hint_clean">Clean</string>
+    <string name="tile_hint_clean_count">%1$d checks \u00b7 clean</string>
+    <string name="tile_hint_detected_count">%1$d of %2$d detected</string>
+    <string name="tile_hint_review">Needs review</string>
+    <string name="tile_hint_error">Error</string>
+    <string name="settings_status_no_data">No data</string>
+    <string name="settings_value_on">On</string>
+    <string name="settings_value_off">Off</string>
+    <string name="settings_value_network_all">All requests</string>
+    <string name="settings_value_network_disabled">Disabled</string>
+    <string name="settings_value_privacy_masking">IP masking</string>
+    <string name="settings_value_appearance_format">%1$s \u00b7 %2$s \u00b7 %3$s</string>
+
+    <!-- NativeSignsChecker -->
+    <string name="checker_native_category_name">Native signs β</string>
+    <string name="checker_icmp_summary_clean">%1$s did not reply, and %2$s stayed above the RTT threshold (avg %3$s)</string>
+    <string name="checker_icmp_summary_blocked_replied">%1$s replied to ICMP even though it is expected to stay silent on a Russian route</string>
+    <string name="checker_icmp_summary_control_too_fast">%1$s replied with suspiciously low RTT (min %2$s, avg %3$s)</string>
+    <string name="checker_icmp_summary_both_suspicious">%1$s replied and %2$s was too fast (min %3$s, avg %4$s)</string>
+    <string name="checker_icmp_summary_inconclusive">ICMP check is inconclusive because %1$s did not reply</string>
+    <string name="checker_icmp_summary_unavailable">ICMP spoofing check is unavailable on this device</string>
+    <string name="checker_icmp_target_blocked">Blocked target %1$s (%2$s): %3$d/%4$d replies</string>
+    <string name="checker_icmp_target_control">Control target %1$s (%2$s): %3$d/%4$d replies, min %5$s, avg %6$s, max %7$s</string>
+    <string name="checker_icmp_evidence_both">%1$s replied and %2$s RTT stayed below the expected threshold</string>
+    <string name="checker_icmp_evidence_blocked_replied">%1$s replied over ICMP on the active route</string>
+    <string name="checker_icmp_evidence_control_too_fast">%1$s RTT stayed below the expected threshold on the active route</string>
+    <string name="main_card_rtt_triangulation">RTT triangulation β</string>
+    <string name="main_card_rtt_triangulation_description">Detects VPN by comparing latency to local vs foreign services</string>
+
+    <!-- Domain Reachability -->
+    <string name="main_card_domain_reachability">Domain reachability</string>
+    <string name="main_card_domain_reachability_description">Tests domains for DPI-level blocking (DNS, TCP, TLS)</string>
+    <string name="domain_reachability_hint_all_ok">%1$d of %2$d reachable</string>
+    <string name="domain_reachability_hint_blocked">%1$d of %2$d blocked</string>
+    <string name="domain_reachability_step_dns" translatable="false">DNS</string>
+    <string name="domain_reachability_step_tcp" translatable="false">TCP</string>
+    <string name="domain_reachability_step_tls" translatable="false">TLS</string>
+    <string name="checker_rtt_summary_clean">Latency profile matches your region</string>
+    <string name="checker_rtt_summary_detected">Local services slower than foreign — possible tunnel</string>
+    <string name="checker_rtt_summary_needs_review">Latency unusual but inconclusive</string>
+    <string name="checker_rtt_summary_inconclusive">Home country undetermined</string>
+    <string name="checker_rtt_summary_unsupported_country">RTT triangulation supports RU only in this build</string>
+    <string name="checker_rtt_summary_unavailable">RTT probes unavailable or unreliable</string>
+    <string name="checker_rtt_target_home">Local</string>
+    <string name="checker_rtt_target_foreign">Foreign</string>
+    <string name="checker_rtt_evidence_template">%1$s — %2$.0f ms (jitter %3$.0f ms)</string>
+    <string name="checker_rtt_evidence_unreachable">%1$s — unreachable</string>
+    <string name="checker_rtt_finding_target">%1$s %2$s (%3$s): %4$d/%5$d replies, avg %6$.0f ms, jitter %7$.0f ms</string>
+    <string name="checker_rtt_finding_target_unreachable">%1$s %2$s (%3$s): unreachable</string>
+    <string name="checker_rtt_finding_medians">Median latency: local %1$s ms, foreign %2$s ms (threshold %3$.0f ms)</string>
+    <string name="checker_rtt_finding_threshold_note">A local median above the threshold suggests traffic is leaving the country before reaching local services.</string>
+    <string name="checker_rtt_finding_jitter_note">High jitter on the majority of targets — confidence reduced.</string>
+    <string name="checker_rtt_value_unavailable">n/a</string>
+    <string name="settings_rtt_triangulation_title">RTT triangulation</string>
+    <string name="settings_rtt_triangulation_description">Experimental: pings local and foreign servers to detect VPN by latency anomalies. May produce false positives on cellular, satellite, CGNAT, or congested networks.</string>
+    <string name="checker_native_card_title">Native low-level checks β</string>
+    <string name="checker_native_unavailable">Native library not loaded; native checks are unavailable.</string>
+    <string name="checker_native_unavailable_with_reason">Native library not loaded: %1$s</string>
+    <string name="checker_native_no_anomalies">Native signals: no anomalies detected</string>
+    <string name="checker_native_interfaces_empty">getifaddrs() returned no interfaces</string>
+    <string name="checker_native_interfaces_summary">getifaddrs(): %1$d interfaces (%2$d up)</string>
+    <string name="checker_native_vpn_interface">Native VPN-like interface: %1$s (index %2$d, MTU %3$d)</string>
+    <string name="checker_native_tuntap_type">Interface %1$s has TUN/TAP type (ARPHRD_TUNTAP) regardless of name</string>
+    <string name="checker_native_ipsec_interface">Native IPsec-like interface: %1$s (index %2$d)</string>
+    <string name="checker_native_mismatch_missing_in_jvm">Interface %1$s: visible in native but missing in JVM</string>
+    <string name="checker_native_mismatch_missing_in_native">Interface %1$s: visible in JVM but missing in native</string>
+    <string name="checker_native_mismatch_index">Interface %1$s index mismatch: native=%2$d jvm=%3$d</string>
+    <string name="checker_native_mismatch_addresses">Interface %1$s address mismatch: native-only=%2$s, jvm-only=%3$s</string>
+    <string name="checker_native_routes_empty">/proc/net/route: unavailable</string>
+    <string name="checker_native_routes_no_default">/proc/net/route: no default route</string>
+    <string name="checker_native_route_default">Default route via %1$s</string>
+    <string name="checker_native_hooks_clean">/proc/self/maps: no known hook markers</string>
+    <string name="checker_native_hook_marker">Hook marker in /proc/self/maps: %1$s</string>
+    <string name="checker_native_rwx_regions">/proc/self/maps: %1$s large RWX regions</string>
+    <string name="checker_native_symbols_clean">Library symbols: all resolve to libc</string>
+    <string name="checker_native_symbol_missing">dlsym %1$s: missing</string>
+    <string name="checker_native_symbol_foreign_library">dlsym %1$s resolves to foreign library: %2$s</string>
+
+    <!-- NativeSignsChecker: root detection -->
+    <string name="checker_native_root_clean">Root indicators: no signs of root access detected</string>
+    <string name="checker_native_root_su_binary">su binary found: %1$s</string>
+    <string name="checker_native_root_property">Suspicious system property: %1$s</string>
+    <string name="checker_native_root_mgmt_artifact">Root management artifact: %1$s</string>
+    <string name="checker_native_root_system_rw">/system partition is writable</string>
+    <string name="checker_native_root_suspicious_mount">Suspicious mount entry: %1$s</string>
+    <string name="checker_native_root_overlay_mount">Overlay mount on system partition: %1$s</string>
+    <string name="checker_native_root_selinux_permissive">SELinux is in permissive mode</string>
+    <string name="checker_native_root_selinux_absent">SELinux enforcement status is not accessible</string>
+    <string name="checker_native_root_uid">Process is running with root UID: %1$s</string>
+    <string name="checker_native_root_magisk_prop">Magisk property detected: %1$s</string>
+    <string name="checker_native_host_route_review">Public host route to %1$s via %2$s (may be a VPN bypass or a system route)</string>
+
+    <!-- NativeSignsChecker: emulator / sandbox isolation -->
+    <string name="checker_native_emulator_marker">Emulator marker: %1$s</string>
+    <string name="checker_native_emulator_build">Build profile looks emulated: %1$s</string>
+    <string name="checker_native_isolation_secondary_user">App runs in secondary Android user %1$d; detectors only see this user, a VPN in another user is not observable without root</string>
+    <string name="checker_native_isolation_clone">App runs in a cloned/dual-app container (user %1$d); a VPN in the primary profile is not observable</string>
+    <string name="checker_native_isolation_work_profile">App runs in a managed work profile; a VPN in the personal profile is not observable without root</string>
+
+    <!-- NativeSignsChecker: VPN signals -->
+    <string name="checker_native_vpn_signal">VPN signal: %1$s</string>
+    <string name="vpn_desc_prop">VPN system property detected</string>
+    <string name="vpn_desc_vpnhide">VPN hide file found</string>
+    <string name="vpn_desc_hook">Hook framework property detected</string>
+    <string name="vpn_desc_dns">DNS property points to VPN</string>
+    <string name="vpn_desc_file">VPN tool file found</string>
+    <string name="vpn_desc_lsposed">LSPosed/Xposed environment detected</string>
+    <string name="vpn_desc_tcp_port">TCP connection on VPN port</string>
+    <string name="vpn_desc_udp_port">UDP socket on VPN port</string>
+    <string name="vpn_desc_inet6">IPv6 VPN interface in /proc</string>
+    <string name="vpn_desc_route">Route via VPN interface</string>
+    <string name="vpn_desc_arp">ARP entry on VPN interface</string>
+    <string name="vpn_desc_forwarding">IP forwarding is enabled</string>
+    <string name="vpn_desc_rpfilter">Reverse path filter disabled</string>
+    <string name="vpn_desc_established">Established connection to private IP on VPN port</string>
+    <string name="vpn_desc_policy_rules">VPN routing rules found</string>
+    <string name="vpn_desc_qdisc">VPN queue discipline detected</string>
+    <string name="vpn_desc_hidden_mac">Hidden MAC addresses in neighbor table</string>
+    <string name="vpn_desc_mss">Suspiciously low MSS (possible tunnel)</string>
+    <string name="vpn_desc_bindtodevice">setsockopt intercepted (VPN hook)</string>
+    <string name="vpn_desc_port_conflict">Port conflict on loopback (VPN listener)</string>
+    <string name="vpn_desc_bpf">Access to netd BPF maps</string>
+    <string name="vpn_desc_recverr">IP_RECVERR intercepted (VPN hook)</string>
+    <string name="vpn_desc_sysfs_leak">VPN interface leaked via sysfs</string>
+    <string name="vpn_desc_getifaddrs">VPN interface in getifaddrs()</string>
+    <string name="vpn_desc_sysclassnet">VPN interface in /sys/class/net</string>
+    <string name="vpn_desc_rtm_getlink">VPN interface in RTM_GETLINK</string>
+    <string name="vpn_desc_proc_if_inet6">VPN IPv6 interface in /proc/net/if_inet6</string>
+    <string name="vpn_desc_proc_ipv6_route">VPN IPv6 route in /proc/net/ipv6_route</string>
+    <string name="vpn_desc_proc_net_dev">VPN traffic in /proc/net/dev</string>
+    <string name="vpn_desc_fib_trie">/proc/net/fib_trie access denied (SELinux)</string>
+    <string name="vpn_desc_bindtodevice_leak">SO_BINDTODEVICE leaked VPN interface</string>
+    <string name="vpn_desc_inet_diag">inet_diag netlink denied (SELinux)</string>
+    <string name="vpn_desc_getsockname">getsockname() leaked VPN IP</string>
+    <string name="vpn_desc_policy_rules_netlink">VPN policy rules via netlink</string>
+    <string name="vpn_desc_route_count">Route count and anonymous interfaces</string>
+    <string name="vpn_desc_udp_port_physical">UDP port conflict on physical interface</string>
+    <string name="vpn_desc_trim_oracle">Bind probe vs RTM_GETLINK discrepancy</string>
+    <string name="vpn_desc_ifindexname">VPN interface exposed via if_indextoname</string>
+    <string name="vpn_desc_vpnhide_ifindex_probe">VPNHide interface name and index consistency check</string>
+    <string name="vpn_desc_vpnhide_ifconf_probe">VPNHide interface list buffer check</string>
+    <string name="vpn_desc_vpnhide_probe_clean">%1$s: no anomalies detected</string>
+    <string name="vpn_desc_vpnhide_probe_unavailable">%1$s: unavailable (%2$s)</string>
+    <string name="vpn_desc_pmtu_mss">UDP PMTU and TCP MSS analysis</string>
+    <string name="vpn_desc_udp_pmtu_ok">UDP send succeeded (no PMTU bottleneck)</string>
+    <string name="vpn_desc_udp_pmtu_fail">UDP send failed (PMTU issue)</string>
+    <string name="vpn_desc_normal_pmtu">Normal path MTU detection</string>
+    <string name="vpn_desc_traceroute">Traceroute probe (ICMP/TTL)</string>
+    <string name="vpn_desc_timing_oracle">ARM CNTVCT timing oracle</string>
+    <string name="vpn_desc_backpressure">Backpressure under sustained burst</string>
+    <string name="vpn_desc_gso_failed">GSO support unavailable (diagnostic only)</string>
+    <string name="vpn_desc_gso_send_failed">GSO send failed (diagnostic only)</string>
+    <string name="vpn_desc_gso_ok">GSO supported (normal interface)</string>
+    <string name="vpn_desc_hw_timestamp">Hardware timestamping check</string>
+    <string name="vpn_status_not_found">not found</string>
+    <string name="vpn_status_unavailable">unavailable (no permission)</string>
+    <string name="checker_vpn_detector_category_name">VPN Detector (deep)</string>
+    <string name="checker_vpn_detector_unavailable">VPN detector library not loaded</string>
+    <string name="checker_vpn_detector_unavailable_with_reason">VPN detector library not loaded: %1$s</string>
+    <string name="checker_vpn_detector_failed_with_reason">VPN detector failed: %1$s</string>
+    <string name="checker_vpn_detector_no_anomalies">No deep VPN signs detected</string>
+
+
+    <!-- App update checker -->
+    <string name="update_dialog_title">Update available</string>
+    <string name="update_dialog_message">Installed version: %1$s\nLatest version: %2$s</string>
+    <string name="update_dialog_download">Download</string>
+    <string name="update_dialog_skip">Skip this version</string>
+    <string name="update_dialog_later">Later</string>
+    <string name="auto_update_onboarding_title">Enable update checks?</string>
+    <string name="auto_update_onboarding_message">On first launch the app can contact api.github.com to check GitHub Releases for a newer APK. If you disable this now, the app will not perform this check until you enable it manually in network settings.</string>
+    <string name="auto_update_onboarding_enable">Enable</string>
+    <string name="auto_update_onboarding_disable">Do not enable</string>
+
+    <!-- Custom Checks -->
+    <string name="settings_cat_custom_checks">Custom checks</string>
+    <string name="settings_custom_checks_enabled">Use custom check profile</string>
+    <string name="settings_custom_checks_active_label">Active profile</string>
+    <string name="settings_custom_checks_no_active">Standard (built-in)</string>
+    <string name="settings_custom_check_create">Create new profile</string>
+    <string name="settings_custom_check_import">Import from file</string>
+    <string name="settings_custom_check_marketplace">Marketplace</string>
+    <string name="settings_custom_check_instructions">Instructions</string>
+    <string name="settings_custom_check_profiles_label">My profiles</string>
+    <string name="settings_custom_check_export_done">Profile exported</string>
+    <string name="settings_custom_check_export_failed">Failed to export profile</string>
+    <string name="settings_custom_check_import_done">Profile imported</string>
+    <string name="settings_custom_check_import_failed">Failed to import profile</string>
+
+    <!-- Custom Check Editor -->
+    <string name="settings_custom_check_editor_title">Edit profile</string>
+    <string name="settings_custom_check_name">Profile name</string>
+    <string name="settings_custom_check_description">Description</string>
+    <string name="settings_custom_check_author">Author</string>
+    <string name="settings_custom_check_version">Version</string>
+    <string name="settings_custom_check_save">Save</string>
+    <string name="settings_custom_check_cancel">Cancel</string>
+    <string name="settings_custom_check_add_endpoint">Add custom endpoint</string>
+    <string name="settings_custom_check_name_required">Profile name is required</string>
+    <string name="settings_custom_check_no_checks_enabled">Enable at least one check to save the profile</string>
+    <string name="settings_custom_check_dependency_required">"%1$s" requires "%2$s" — it has been enabled automatically</string>
+    <string name="settings_custom_check_timeout_ms">Timeout (ms)</string>
+    <string name="settings_custom_check_ping_count">Ping count</string>
+
+    <!-- Check sections -->
+    <string name="settings_custom_check_section_geo_ip">GeoIP</string>
+    <string name="settings_custom_check_section_ip_comparison">IP comparison</string>
+    <string name="settings_custom_check_section_cdn_pulling">CDN pulling</string>
+    <string name="settings_custom_check_section_direct_signs">Direct signs</string>
+    <string name="settings_custom_check_section_indirect_signs">Indirect signs</string>
+    <string name="settings_custom_check_section_native_signs">Native signs</string>
+    <string name="settings_custom_check_section_location_signals">Location signals</string>
+    <string name="settings_custom_check_section_icmp_spoofing">ICMP spoofing</string>
+    <string name="settings_custom_check_section_rtt_triangulation">RTT triangulation</string>
+    <string name="settings_custom_check_section_call_transport">Call transport</string>
+    <string name="settings_custom_check_section_split_tunnel">Split tunnel</string>
+    <string name="settings_custom_check_section_domain_reachability">Domain reachability</string>
+    <string name="settings_custom_check_section_domain_reachability_desc">Configured domains will be tested for DPI-level blocking via DNS, TCP, and TLS handshake.</string>
+    <string name="settings_custom_check_add_reachability_domain">Add domain</string>
+    <string name="settings_custom_check_reachability_blocked_in_generic">Use the Domain reachability section for this type.</string>
+    <string name="editor_summary_domain_reachability">%1$d domains</string>
+
+    <!-- Custom Check Editor: sub-toggles -->
+    <!-- IpComparison -->
+    <string name="settings_custom_check_ip_builtin_ru">Use built-in RU checkers</string>
+    <string name="settings_custom_check_ip_builtin_non_ru">Use built-in non-RU checkers</string>
+    <!-- CdnPulling -->
+    <string name="settings_custom_check_cdn_builtin_targets">Use built-in CDN targets</string>
+    <string name="settings_custom_check_cdn_meduza">Include meduza.io</string>
+    <string name="settings_custom_check_cdn_rutracker">Include rutracker.org</string>
+    <!-- DirectSigns -->
+    <string name="settings_custom_check_direct_check_transport_vpn">Check VPN transport capability</string>
+    <string name="settings_custom_check_direct_check_http_proxy">Check HTTP proxy</string>
+    <string name="settings_custom_check_direct_check_socks_proxy">Check SOCKS proxy</string>
+    <string name="settings_custom_check_direct_check_proxy_info">Check ProxyInfo (per-network)</string>
+    <string name="settings_custom_check_direct_check_vpn_service">Check installed VPN apps</string>
+    <!-- IndirectSigns -->
+    <string name="settings_custom_check_indirect_not_vpn_cap">Check NOT_VPN capability</string>
+    <string name="settings_custom_check_indirect_vpn_interfaces">Check VPN-like interfaces</string>
+    <string name="settings_custom_check_indirect_mtu_anomaly">Check MTU anomaly</string>
+    <string name="settings_custom_check_indirect_ipsec">Check IPsec interfaces</string>
+    <string name="settings_custom_check_indirect_routing">Check routing table</string>
+    <string name="settings_custom_check_indirect_dns">Check DNS configuration</string>
+    <string name="settings_custom_check_indirect_proxy_tools">Check proxy tools</string>
+    <string name="settings_custom_check_indirect_local_listeners">Check local listeners</string>
+    <string name="settings_custom_check_indirect_dumpsys">Check dumpsys VPN</string>
+    <string name="settings_custom_check_indirect_listener_port_threshold">Listener port threshold (default: 5)</string>
+    <!-- LocationSignals -->
+    <string name="settings_custom_check_location_beacondb">Use BeaconDB lookup</string>
+    <string name="settings_custom_check_location_cell_towers">Collect cell towers</string>
+    <string name="settings_custom_check_location_wifi_signals">Collect WiFi signals</string>
+    <!-- IcmpSpoofing -->
+    <string name="settings_custom_check_icmp_builtin_targets">Use built-in targets</string>
+    <string name="settings_custom_check_add_icmp_target">Add custom ICMP target</string>
+    <string name="settings_custom_check_icmp_target_is_control">Is control target</string>
+    <!-- RttTriangulation -->
+    <string name="settings_custom_check_rtt_builtin_targets">Use built-in targets</string>
+    <string name="settings_custom_check_add_rtt_target">Add custom RTT target</string>
+    <string name="settings_custom_check_rtt_expected_location">Expected location (e.g. RU)</string>
+    <!-- CallTransport -->
+    <string name="settings_custom_check_call_builtin_global_stun">Use built-in global STUN</string>
+    <string name="settings_custom_check_call_builtin_ru_stun">Use built-in RU STUN</string>
+    <string name="settings_custom_check_call_mtproto">Check MTProto</string>
+    <string name="settings_custom_check_add_stun_server">Add custom STUN server</string>
+    <string name="settings_custom_check_stun_port">Port (default: 3478)</string>
+    <!-- SplitTunnel -->
+    <string name="settings_custom_check_split_proxy_scan">Enable proxy scan</string>
+    <string name="settings_custom_check_split_xray_api_scan">Enable Xray API scan</string>
+    <string name="settings_custom_check_split_connect_timeout">Connect timeout (ms, default: 300)</string>
+    <string name="settings_custom_check_split_check_underlying_network">Check underlying network</string>
+    <string name="settings_custom_check_split_check_vpn_network_binding">Check VPN network binding</string>
+    <string name="settings_custom_check_split_check_mtproto_via_proxy">Check MTProto via proxy</string>
+    <string name="settings_custom_check_split_port_range_label">Port range</string>
+    <!-- Custom domains section -->
+    <string name="settings_custom_check_section_custom_domains">Custom domains</string>
+    <string name="settings_custom_check_add_custom_domain">Add domain</string>
+    <string name="settings_custom_check_domain_field">Domain (example.com)</string>
+    <string name="settings_custom_check_check_type_field">Check type (http/dns/tcp)</string>
+    <string name="settings_custom_check_description_field">Description</string>
+
+    <!-- Network configuration section -->
+    <string name="settings_custom_check_section_network_config">Network configuration</string>
+    <string name="settings_custom_check_network_requests">Network requests</string>
+    <string name="settings_custom_check_dns_mode">DNS mode</string>
+    <string name="settings_custom_check_dns_mode_system">System</string>
+    <string name="settings_custom_check_dns_mode_direct">Direct</string>
+    <string name="settings_custom_check_dns_mode_doh">DoH</string>
+    <string name="settings_custom_check_dns_preset">DNS preset</string>
+    <string name="settings_custom_check_dns_preset_custom">Custom</string>
+    <string name="settings_custom_check_dns_preset_cloudflare">Cloudflare</string>
+    <string name="settings_custom_check_dns_preset_google">Google</string>
+    <string name="settings_custom_check_dns_preset_yandex">Yandex</string>
+    <string name="settings_custom_check_dns_servers">DNS servers (comma-separated)</string>
+    <string name="settings_custom_check_doh_url">DoH URL</string>
+    <string name="settings_custom_check_doh_bootstrap">Bootstrap IPs (comma-separated)</string>
+
+    <!-- GeoIP builtin providers -->
+    <string name="settings_custom_check_geoip_provider_ipapi_is">ipapi.is (built-in)</string>
+    <string name="settings_custom_check_geoip_provider_iplocate">iplocate.io (built-in)</string>
+    <string name="settings_custom_check_geoip_provider_ipquery">ipquery.io (built-in)</string>
+    <string name="settings_custom_check_geoip_provider_iplookup">iplookup.it (built-in)</string>
+    <string name="settings_custom_check_geoip_provider_ipbot">ipbot.com (built-in)</string>
+
+    <!-- Dialog shared -->
+    <string name="settings_custom_check_target_host">Host</string>
+    <string name="settings_custom_check_target_label">Label (optional)</string>
+
+    <!-- Endpoint Mapper -->
+    <string name="endpoint_mapper_title">Endpoint mapper</string>
+    <string name="endpoint_mapper_scope_ru">RU</string>
+    <string name="endpoint_mapper_scope_non_ru">NON_RU</string>
+    <string name="endpoint_mapper_url_hint">Endpoint URL</string>
+    <string name="endpoint_mapper_label_hint">Label (optional)</string>
+    <string name="endpoint_mapper_test_button">Test request</string>
+    <string name="endpoint_mapper_response_label">Response</string>
+    <string name="endpoint_mapper_detected_type">Detected type: %1$s</string>
+    <string name="endpoint_mapper_mapping_section">Field mapping (JSONPath / key / regex)</string>
+    <string name="endpoint_mapper_field_ip">IP address path</string>
+    <string name="endpoint_mapper_field_country_code">Country code path</string>
+    <string name="endpoint_mapper_field_country_name">Country name path</string>
+    <string name="endpoint_mapper_field_isp">ISP path</string>
+    <string name="endpoint_mapper_field_org">Organization path</string>
+    <string name="endpoint_mapper_field_asn">ASN path</string>
+    <string name="endpoint_mapper_field_is_hosting">Is hosting path</string>
+    <string name="endpoint_mapper_field_is_proxy">Is proxy path</string>
+    <string name="endpoint_mapper_error_network">Network error</string>
+
+    <!-- Badges -->
+    <string name="badge_official">Official</string>
+    <string name="badge_verified">Verified</string>
+
+    <!-- Actions -->
+    <string name="action_activate">Activate</string>
+    <string name="action_deactivate">Deactivate</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_clone">Clone</string>
+    <string name="action_export">Export</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Marketplace stub -->
+    <string name="settings_marketplace_stub">Marketplace coming soon.\n\nCommunity check profiles will be available here.</string>
+
+    <!-- Import intent label -->
+    <string name="import_rkncheck_label">Open with RKNHardering</string>
+    <string name="import_rkncheck_hint">Open Settings → Custom Checks → Import to load the profile</string>
+
+    <!-- Marketplace -->
+    <string name="marketplace_search_hint">Search by name, author, description…</string>
+    <string name="marketplace_retry">Retry</string>
+    <string name="marketplace_empty">No profiles found</string>
+    <string name="marketplace_error_unknown">Unknown error</string>
+    <string name="marketplace_meta_format">by %1$s · v%2$s</string>
+    <string name="marketplace_action_install">Install</string>
+    <string name="install_file_subtitle">Local file</string>
+    <string name="install_dns_override_warning">This profile overrides your DNS settings. All DNS lookups during the scan will go through the server above instead of your configured DNS.</string>
+    <string name="marketplace_action_update">Update</string>
+    <string name="marketplace_action_clone_edit">Clone &amp; edit</string>
+    <string name="marketplace_preview_author">Author: %1$s</string>
+    <string name="marketplace_preview_version">Version: %1$s</string>
+    <string name="marketplace_install_done">Profile "%1$s" installed</string>
+    <string name="marketplace_install_failed">Failed to install profile</string>
+    <string name="marketplace_install_hash_mismatch">Profile rejected: hash does not match catalog</string>
+
+    <!-- Security warning -->
+    <string name="security_warning_title">⚠️ Profile is not verified</string>
+    <string name="security_warning_message">Profile "%1$s" is not verified by the repository maintainers. It contains the following custom network endpoints:\n\n%2$s\n\nInstall only if you trust the author.</string>
+    <string name="security_warning_no_custom_urls">No custom endpoints declared.</string>
+    <string name="security_warning_install_anyway">Install anyway</string>
+    <string name="security_warning_cancel">Cancel</string>
+
+    <!-- Profile list redesign -->
+    <string name="profiles_section_active">Active profile</string>
+    <string name="profiles_create_new">Create new profile</string>
+    <string name="profiles_import">Import</string>
+    <string name="profiles_installed_marker_cd">Installed from marketplace</string>
+    <string name="profile_row_menu_cd">Profile actions</string>
+    <string name="profile_builtin_standard_name">Standard</string>
+    <string name="profile_builtin_standard_desc">Built-in default check profile</string>
+    <string name="profile_subtitle_all_enabled">%1$d checkers · all enabled</string>
+    <string name="profile_subtitle_enabled_of">%1$d of %2$d enabled</string>
+    <string name="profile_subtitle_from_marketplace">from marketplace</string>
+    <string name="profile_name_edited_suffix"> (edited)</string>
+    <string name="settings_custom_check_delete_confirm">Delete this profile?</string>
+
+    <!-- Discover card -->
+    <string name="discover_profiles_title">Discover profiles</string>
+    <string name="discover_profiles_subtitle">Featured from the marketplace</string>
+    <string name="discover_profiles_see_all">See all ›</string>
+    <string name="discover_profiles_empty">No featured profiles yet</string>
+
+    <!-- Editor: checker section accordion -->
+    <string name="editor_checkers_section">Checkers</string>
+    <string name="editor_checkers_section_count">Checkers · %1$d</string>
+    <string name="checker_section_disabled_note">Enable this check to edit its parameters</string>
+    <string name="checker_section_summary_disabled">Disabled</string>
+    <string name="editor_summary_geoip">%1$d/%2$d built-in · %3$d custom</string>
+    <string name="editor_summary_ip_comparison">%1$d/%2$d built-in · %3$d custom</string>
+    <string name="editor_summary_cdn">%1$d/%2$d built-in · %3$d custom</string>
+    <string name="editor_summary_x_of_y_active">%1$d/%2$d active</string>
+    <string name="editor_summary_targets">%1$d targets</string>
+    <string name="section_native_signs_description">JNI checks for routes, interfaces, hook markers and root indicators. No additional parameters.</string>
+
+    <!-- Inline endpoint editor -->
+    <string name="inline_editor_title_new">New endpoint</string>
+    <string name="inline_editor_close_cd">Close editor</string>
+    <string name="inline_editor_url_hint">URL</string>
+    <string name="inline_editor_label_hint">Label (optional)</string>
+    <string name="inline_editor_scope_ru" translatable="false">RU</string>
+    <string name="inline_editor_scope_non_ru" translatable="false">NON_RU</string>
+    <string name="inline_editor_test">Test request</string>
+    <string name="inline_editor_testing">Testing…</string>
+    <string name="inline_editor_retest">Re-test</string>
+    <string name="inline_editor_field_mapping">Field mapping</string>
+    <string name="inline_editor_auto_badge" translatable="false">AUTO</string>
+    <string name="inline_editor_not_detected">not detected</string>
+    <string name="inline_editor_path_hint">JSONPath / key / regex</string>
+    <string name="inline_editor_save">Save endpoint</string>
+    <string name="inline_editor_custom_providers">Custom providers</string>
+    <string name="inline_editor_custom_endpoints">Custom endpoints</string>
+    <string name="inline_editor_custom_targets">Custom targets</string>
+    <string name="inline_editor_url_required">URL is required</string>
+    <string name="inline_editor_test_failed">Test failed: %1$s</string>
+    <string name="inline_editor_unknown_error">unknown error</string>
+    <string name="inline_editor_result_status">%1$d · %2$d ms</string>
+
+    <!-- Marketplace redesign -->
+    <string name="marketplace_by_author">by %1$s</string>
+    <string name="marketplace_action_installed">Installed</string>
+    <string name="marketplace_filter_all">All</string>
+    <string name="marketplace_filter_official">Official</string>
+    <string name="marketplace_filter_verified">Verified</string>
+    <string name="marketplace_filter_ru" translatable="false">RU</string>
+    <string name="marketplace_filter_privacy">Privacy</string>
+    <string name="marketplace_filter_tor" translatable="false">Tor</string>
+    <string name="marketplace_filter_mobile">Mobile</string>
+
+    <!-- Install dialog redesign -->
+    <string name="install_verified_title">Install verified profile</string>
+    <string name="install_subtitle_format">%1$s · by %2$s</string>
+    <string name="security_warning_intro">When installed, this profile will send requests to the following URLs:</string>
+
+    <!-- Domain reachability expected booleans -->
+    <string name="editor_expected_availability">EXPECTED AVAILABILITY</string>
+    <string name="domain_reachability_hint_mismatch">%1$d of %2$d mismatch</string>
+    <string name="domain_reachability_hint_all_match">%1$d of %2$d as expected</string>
+    <string name="domain_reachability_expected_prefix">Expected:</string>
+    <string name="domain_reachability_test_running">Testing DNS → TCP → TLS…</string>
+    <string name="domain_reachability_test_result">DNS %1$s  →  TCP %2$s  →  TLS %3$s</string>
+
+    <!-- Markdown export -->
+    <string name="export_ip_channels_col_channel">Channel</string>
+    <string name="export_ip_channels_col_country">Country</string>
+    <string name="export_ip_channels_col_sources">Sources</string>
+    <string name="export_flags_label">Flags</string>
+    <string name="export_operator_whitelist_title">Operator whitelists</string>
+    <string name="export_detected_label">Detected</string>
+    <string name="export_detected_yes">yes</string>
+    <string name="export_detected_no">no</string>
+    <string name="export_control_suffix">control</string>
+    <string name="export_duration_label">Duration</string>
+    <string name="export_duration_unit_ms">ms</string>
+    <string name="export_available">available</string>
+    <string name="export_unavailable">unavailable</string>
+    <string name="simple_result_checked_label">What was checked</string>
+    <string name="simple_result_outcome_label">Result</string>
+    <string name="simple_result_explanation_label">What this means</string>
+    <string name="simple_result_running">Checking now</string>
+    <string name="simple_result_clean">No problems found</string>
+    <string name="simple_result_review">There is some uncertainty</string>
+    <string name="simple_result_detected">A problem was found</string>
+    <string name="simple_result_error">Could not check</string>
+    <string name="simple_result_disabled">This check is turned off</string>
+    <string name="simple_result_explanation_running">The result will appear when this part of the check finishes.</string>
+    <string name="simple_result_explanation_clean">The checked signs looked normal.</string>
+    <string name="simple_result_explanation_error">This part did not return enough information. Other checks can still finish.</string>
+    <string name="simple_result_explanation_review">The check found an unusual sign, but it is not enough on its own to confirm a problem.</string>
+    <string name="simple_result_area_public_address">The unusual sign appeared in the public network address information.</string>
+    <string name="simple_result_area_device_network">The unusual sign appeared in the device network state.</string>
+    <string name="simple_result_area_local_app">The unusual sign was linked to an installed or active network app.</string>
+    <string name="simple_result_area_local_proxy">The unusual sign appeared in a local traffic redirection service.</string>
+    <string name="simple_result_area_network_route">The unusual sign appeared in the path used by network traffic.</string>
+    <string name="simple_result_area_call_route">The unusual sign appeared in the network path used for calls.</string>
+    <string name="simple_result_area_location">The unusual sign appeared when network and location information were compared.</string>
+    <string name="simple_result_area_remote_site">The unusual sign appeared while contacting a remote service.</string>
+    <string name="simple_result_area_device_environment">The unusual sign appeared in the device system environment.</string>
+    <string name="simple_result_area_multiple">Related signs appeared in more than one part of the network check.</string>
+    <string name="simple_result_extra_information">Additional information: this card does not change the final verdict by itself.</string>
+
+    <string name="simple_title_geo">Where the connection appears to be</string>
+    <string name="simple_title_ip_comparison">Whether services see the same address</string>
+    <string name="simple_title_cdn">How remote sites answer</string>
+    <string name="simple_title_direct">Visible network settings</string>
+    <string name="simple_title_indirect">Other network signs</string>
+    <string name="simple_title_native">Device-level network signs</string>
+    <string name="simple_title_call_transport">Call traffic path</string>
+    <string name="simple_title_icmp">Network reply consistency</string>
+    <string name="simple_title_rtt">Connection delay comparison</string>
+    <string name="simple_title_location">Network and location match</string>
+    <string name="simple_title_bypass">Traffic leaving by another path</string>
+    <string name="simple_title_reachability">Whether selected sites are reachable</string>
+
+    <string name="simple_checked_geo">The country and network shown by the public connection address.</string>
+    <string name="simple_checked_ip_comparison">Whether different services report a consistent public address.</string>
+    <string name="simple_checked_cdn">Whether selected remote services return the expected information.</string>
+    <string name="simple_checked_direct">Network settings that directly report traffic redirection.</string>
+    <string name="simple_checked_indirect">Supporting signs in apps, interfaces and network configuration.</string>
+    <string name="simple_checked_native">Device-level signs that are harder for apps to hide.</string>
+    <string name="simple_checked_call_transport">Whether call traffic follows an unexpected network path.</string>
+    <string name="simple_checked_icmp">Whether network replies look consistent with the contacted service.</string>
+    <string name="simple_checked_rtt">Whether connection delays differ in an unusual way.</string>
+    <string name="simple_checked_location">Whether local network and location information agree.</string>
+    <string name="simple_checked_bypass">Whether traffic can leave outside the expected protected path.</string>
+    <string name="simple_checked_reachability">Whether selected sites behave as expected on this network.</string>
+
+    <string name="simple_verdict_hard_bypass">A direct sign showed that traffic can use an unexpected path.</string>
+    <string name="simple_verdict_address_conflict">Several address observations disagree in a way that points to traffic redirection.</string>
+    <string name="simple_verdict_location_conflict">The connection location conflicts with the local network location.</string>
+    <string name="simple_verdict_hosting_review">The address resembles a hosted or relayed connection, but the other signs are not conclusive.</string>
+    <string name="simple_verdict_combined_signals">The verdict is based on the combined connection location and device network signs.</string>
+    <string name="simple_verdict_review_signals">One or more supporting signs need attention, but they do not prove a problem by themselves.</string>
+    <string name="simple_verdict_general">The verdict is based on the structured results of the completed checks.</string>
+
+    <string name="technical_data_title">Technical data</string>
+    <string name="technical_data_expand_content_description">Expand technical data</string>
+    <string name="technical_data_collapse_content_description">Collapse technical data</string>
+    <string name="technical_data_empty">No technical entries were recorded for this card.</string>
+    <string name="technical_data_empty_body">No body was recorded.</string>
+    <string name="technical_data_source">Source: %1$s</string>
+    <string name="technical_data_target">Target: %1$s</string>
+    <string name="technical_data_status">Status: %1$s</string>
+    <string name="technical_data_duration">Duration: %1$d ms</string>
+    <string name="technical_data_size">Stored size: %1$s</string>
+    <string name="technical_data_truncated">Truncated (original size: %1$s)</string>
+    <string name="technical_data_run_truncated">Truncated: the scan-wide 512 KiB limit was reached.</string>
+    <string name="technical_data_bytes">%1$d B</string>
+    <string name="technical_data_copy_block">Copy block</string>
+    <string name="technical_data_copy_block_content_description">Copy technical data from %1$s</string>
+    <string name="technical_data_copied">Technical data copied</string>
+    <string name="simple_cause_ip_ru_services_disagree">Russian IP services reported different public addresses.</string>
+    <string name="simple_cause_ip_non_ru_services_disagree">International IP services reported different public addresses.</string>
+    <string name="simple_cause_ip_groups_disagree">Russian and international services reported different public addresses.</string>
+    <string name="simple_cause_ip_families_differ">The services returned different address families, so the answers cannot be compared directly.</string>
+    <string name="simple_cause_ip_partial_response">Some public-address services did not answer, so the comparison is incomplete.</string>
+    <string name="simple_cause_ip_unavailable">No public-address service returned a usable answer.</string>
+    <string name="simple_cause_cdn_responses_differ">The tested sites were reached through different public addresses.</string>
+    <string name="simple_cause_cdn_partial_response">Some tested sites did not return enough data for a complete comparison.</string>
+    <string name="simple_cause_public_ip_location">Public-address location or network ownership data indicates a VPN, proxy, hosting network, or an unexpected country.</string>
+    <string name="simple_cause_vpn_network_state">Android reports that the active network is carried through a VPN.</string>
+    <string name="simple_cause_active_vpn_app">An application is currently maintaining the VPN connection.</string>
+    <string name="simple_cause_system_proxy">Android has a system-wide traffic redirection setting enabled.</string>
+    <string name="simple_cause_local_proxy">A local service that can redirect network traffic is responding on the device.</string>
+    <string name="simple_cause_vpn_interface">A network interface created for tunneled traffic is active.</string>
+    <string name="simple_cause_vpn_route">The device routing table sends traffic through a tunnel or an unexpected gateway.</string>
+    <string name="simple_cause_public_host_route">A public host route exists on a physical interface; it may be a system route and needs review.</string>
+    <string name="simple_cause_dns_redirection">Domain-name requests are handled through a different or redirected network path.</string>
+    <string name="simple_cause_traffic_bypass">Traffic sent outside the VPN used a different network path or public address.</string>
+    <string name="simple_cause_proxy_auth_required">A local proxy asked for authentication, so its purpose could not be confirmed.</string>
+    <string name="simple_cause_location_conflict">SIM, mobile network, and public-address location data do not describe the same route.</string>
+    <string name="simple_cause_icmp_response_mismatch">A test packet received a response that did not match the packet that was sent.</string>
+    <string name="simple_cause_rtt_route_pattern">Response times indicate that some destinations may be using a different network route.</string>
+    <string name="simple_cause_telegram_call_path">The Telegram call connectivity check found an unusual or incomplete network path.</string>
+    <string name="simple_cause_whatsapp_call_path">The WhatsApp call connectivity check found an unusual or incomplete network path.</string>
+    <string name="simple_cause_call_check_unavailable">The call connectivity services did not return enough data to check the route.</string>
+    <string name="simple_cause_domain_dns_mismatch">The domain name resolved differently from the expected result.</string>
+    <string name="simple_cause_domain_tcp_mismatch">The connection to the service opened differently from the expected result.</string>
+    <string name="simple_cause_domain_tls_mismatch">The secure connection completed differently from the expected result.</string>
+    <string name="simple_cause_public_data_unavailable">The services used to determine the public address did not return enough data.</string>
+    <string name="simple_cause_network_data_unavailable">Android did not provide enough network-state data to finish this check.</string>
+    <string name="simple_cause_remote_data_unavailable">The remote test services did not return enough data to finish this check.</string>
+    <string name="simple_cause_device_data_unavailable">Android did not provide enough device-level network data to finish this check.</string>
+    <string name="simple_cause_device_environment">The device environment contains changes or restrictions that can alter network checks.</string>
+    <string name="native_category_interfaces">Interfaces and TUN/TAP</string>
+    <string name="native_category_routes">Routes and network kernel</string>
+    <string name="native_category_vpn_artifacts">VPN properties, files, and sockets</string>
+    <string name="native_category_hooks">Hooks and library integrity</string>
+    <string name="native_category_root">Root and system modifications</string>
+    <string name="native_category_emulation">Emulation, profiles, and isolation</string>
+    <string name="native_category_general">General diagnostics and unknown signals</string>
+    <string name="native_signal_title_native_library">Native library availability</string>
+    <string name="native_signal_title_interface_enumeration">Native interface enumeration</string>
+    <string name="native_signal_title_tuntap_type">TUN/TAP interface type</string>
+    <string name="native_signal_title_ipsec_interface">IPsec interface</string>
+    <string name="native_signal_title_jvm_native_mismatch">JVM and native interface comparison</string>
+    <string name="native_signal_title_route_table">Native routing table</string>
+    <string name="native_signal_title_host_route">Public host routes</string>
+    <string name="native_signal_title_hook_markers">Hook markers in process maps</string>
+    <string name="native_signal_title_vpnhide">VPNHide concealment checks</string>
+    <string name="native_signal_title_rwx_memory">Writable executable memory regions</string>
+    <string name="native_signal_title_library_integrity">Native library integrity</string>
+    <string name="native_signal_title_root">Root indicators</string>
+    <string name="native_signal_title_emulator">Emulator indicators</string>
+    <string name="native_signal_title_isolation">Profiles and app isolation</string>
+    <string name="native_signal_title_unavailable">Unavailable native system call</string>
+    <string name="native_signal_title_general">General native diagnostics</string>
+    <string name="native_signal_title_unknown">Unknown native signal</string>
+    <string name="native_help_open">More details</string>
+    <string name="native_help_open_description">Open help for %1$s</string>
+    <string name="native_help_index_description">Open Native signs help</string>
+    <string name="ip_comparison_help_description">Open IP comparison help</string>
+    <string name="help_open_failed">No app is available to open the help page.</string>
+    <string name="accessibility_expanded">Expanded</string>
+    <string name="accessibility_collapsed">Collapsed</string>
+    <string name="accessibility_group_state">%1$s. %2$s. %3$s</string>
+    <string name="settings_cat_beta_checks">β Beta checks</string>
+    <string name="settings_cat_beta_checks_desc">Non-public Android APIs, Binder, and system network oracles</string>
+    <string name="settings_beta_checks_enabled">β Enable beta checks</string>
+    <string name="settings_beta_checks_enabled_desc">Run experimental low-level checks that may affect the final verdict</string>
+    <string name="settings_beta_warning_title">Enable beta checks?</string>
+    <string name="settings_beta_warning_message">Beta checks use non-public Android APIs and low-level system interfaces. Their availability depends on the Android version, firmware, and SELinux. Aggressive probes may contact the project-configured canary endpoint when network requests are enabled. Positive results participate in the final verdict. An unavailable check is not considered successful or clean.</string>
+    <string name="settings_beta_warning_confirm">Enable</string>
+    <string name="settings_beta_hidden_android_apis">β Hidden Android Binder APIs</string>
+    <string name="settings_beta_kernel_netlink">β Kernel Netlink: WireGuard, OpenVPN, and XFRM</string>
+    <string name="settings_beta_socket_oracles">β Socket marks, netId, and sock_diag</string>
+    <string name="settings_beta_profile_isolation">β Profiles, Private Space, and clones</string>
+    <string name="settings_beta_sandbox_integrity">β Sandboxes and environment substitution</string>
+    <string name="settings_beta_bpf_netfilter">β BPF, TC, nftables, and conntrack</string>
+    <string name="settings_beta_aggressive_scan">β Aggressive system probes</string>
+    <string name="settings_beta_privileged_checks">β Privileged read-only kernel probes</string>
+    <string name="settings_beta_provider_shizuku">Shizuku</string>
+    <string name="settings_beta_provider_root">Root</string>
+    <string name="settings_beta_privileged_warning_title">Privileged beta access</string>
+    <string name="settings_beta_privileged_warning_message">This enables a separately selected Shizuku or root service for fixed read-only WireGuard, OpenVPN, XFRM, BPF, and netfilter queries. No arbitrary commands are exposed and the app never falls back to root. The provider may still be blocked by SELinux.</string>
+    <string name="settings_beta_shizuku_permission_title">Shizuku permission required</string>
+    <string name="settings_beta_shizuku_permission_rationale">Shizuku access is required only for the selected read-only privileged beta probes. You can deny it and keep using all unprivileged checks.</string>
+    <string name="main_card_beta_checks">β Beta checks</string>
+    <string name="simple_title_beta">β Beta checks</string>
+    <string name="simple_checked_beta">β Experimental system interfaces and execution context</string>
+    <string name="simple_verdict_beta_evidence">Independent beta evidence affected the verdict</string>
+    <string name="main_loading_beta_checks">Running beta checks…</string>
+    <string name="narrative_explanation_beta_tampering">Independent beta checks detected environment tampering or app virtualization. This does not by itself mean that a VPN is active.</string>
+    <string name="narrative_explanation_beta_isolation">The app is running in an isolated Android profile. Isolation alone does not prove that a VPN is active.</string>
+    <string name="beta_profile_private">App is running in Android Private Space</string>
+    <string name="beta_profile_managed">App is running in a managed work profile</string>
+    <string name="beta_profile_clone">App is running in a clone profile</string>
+    <string name="beta_profile_secondary">App is running as a secondary Android user</string>
+    <string name="beta_profile_unknown">App is running in an unknown profile type</string>
+    <string name="beta_profile_checked">Android user context checked</string>
+    <string name="beta_profile_virtualized">App storage identity conflicts with its Android user identity</string>
+    <string name="beta_coverage_summary">Coverage: %1$d available, %2$d unsupported, %3$d permission denied, %4$d unavailable, %5$d errors, %6$d malformed, %7$d truncated, %8$d not enabled, %9$d discarded after a repeated network change</string>
+    <string name="beta_proxy_selector_unavailable">ProxySelector could not be queried</string>
+    <string name="beta_proxy_selector_direct">ProxySelector selected a direct path for control URIs</string>
+    <string name="beta_proxy_selector_configured">System or enterprise proxy selected: %1$s</string>
+    <string name="beta_interface_driver_unavailable">Active interface driver metadata is unavailable</string>
+    <string name="beta_interface_traffic_correlated">Active interface counters increased during the controlled canary</string>
+    <string name="beta_interface_traffic_unavailable">Active interface counter correlation is unavailable</string>
+    <string name="beta_interface_driver_checked">Active interface driver metadata was checked</string>
+    <string name="beta_interface_driver_tunnel">The route-used interface reports tunnel kind %1$s</string>
+    <string name="beta_vpn_binder_active">The current user has an active VPN configuration in IVpnManager</string>
+    <string name="beta_vpn_binder_clean">IVpnManager reports no active VPN configuration for the current user</string>
+    <string name="beta_vpn_binder_unavailable">IVpnManager state is unavailable or incomplete</string>
+    <string name="beta_connectivity_binder_divergent">The hidden per-UID network is a VPN and differs from the public active network</string>
+    <string name="beta_connectivity_binder_consistent">The hidden per-UID network agrees with the public active network</string>
+    <string name="beta_connectivity_binder_unavailable">The hidden per-UID network is unavailable or incomplete</string>
+    <string name="beta_foreground_user_mismatch">The foreground Android user differs from the application user</string>
+    <string name="beta_foreground_user_checked">Foreground-user context was checked</string>
+    <string name="beta_kernel_wireguard_active">WireGuard reports a peer with handshake or traffic history</string>
+    <string name="beta_kernel_wireguard_checked">WireGuard Generic Netlink was checked</string>
+    <string name="beta_kernel_ovpn_active">OpenVPN DCO reports configured peers</string>
+    <string name="beta_kernel_ovpn_checked">OpenVPN DCO Generic Netlink was checked</string>
+    <string name="beta_kernel_xfrm_active">Non-IMS XFRM tunnel state reports traffic</string>
+    <string name="beta_kernel_xfrm_checked">XFRM state was checked with IMS guards</string>
+    <string name="beta_kernel_tun_active">The application process owns an active TUN file descriptor</string>
+    <string name="beta_kernel_tun_checked">The application process file descriptors were checked for TUN</string>
+    <string name="beta_kernel_policy_checked">BPF and netfilter capabilities were checked without retaining global rules</string>
+    <string name="beta_sandbox_process_checked">Self process and package identity were compared</string>
+    <string name="beta_sandbox_filesystem_checked">App-owned filesystem identity was checked</string>
+    <string name="beta_sandbox_namespace_checked">Self mount, user, PID, and network namespaces were checked</string>
+    <string name="beta_sandbox_fscrypt_checked">App-owned storage and fscrypt metadata were checked</string>
+    <string name="beta_sandbox_syscall_checked">Direct syscall and libc results were compared</string>
+    <string name="beta_sandbox_fd_checked">Aliases of a self-owned file descriptor were compared</string>
+    <string name="beta_sandbox_linker_checked">Linker, loaded-module, and executable-map identity were compared</string>
+    <string name="beta_canary_dns_divergent">Controlled DNS and HTTP canaries observed different egress addresses</string>
+    <string name="beta_canary_dns_checked">Controlled DNS path was checked</string>
+    <string name="beta_canary_transport_divergent">Controlled transports observed different egress addresses</string>
+    <string name="beta_canary_transport_checked">Controlled HTTP, TCP, UDP, and DNS transports were checked</string>
+    <string name="beta_canary_tls_mismatch">The controlled TLS endpoint certificate did not match its configured SPKI</string>
+    <string name="beta_canary_tls_checked">The controlled TLS path was checked</string>
+    <string name="beta_canary_server_checked">Server-side transport facts were collected in privacy-safe form</string>
+    <string name="beta_checks_error">Beta checks could not be completed</string>
+    <string name="settings_beta_hook_timing">β VPNHide: system hook timing</string>
+    <string name="beta_group_overview">Overview</string>
+    <string name="beta_group_android_profile">Android and profiles</string>
+    <string name="beta_group_sockets_routing">Sockets and routing</string>
+    <string name="beta_group_vpn_kernel_policy">VPN and kernel policy</string>
+    <string name="beta_group_active_network">Active network</string>
+    <string name="beta_group_integrity_isolation">Integrity and isolation</string>
+    <string name="beta_group_hook_timing">VPNHide: hook timing</string>
+    <string name="beta_hook_timing_corroborated">Stable timing anomaly corroborated by a repeatable semantic mismatch</string>
+    <string name="beta_hook_timing_unsupported">High-frequency timing is unsupported on this architecture</string>
+    <string name="beta_hook_timing_inconclusive">Hook timing probe was inconclusive</string>
+    <string name="beta_hook_timing_only">Timing anomaly was not corroborated by a semantic mismatch</string>
+    <string name="beta_hook_semantic_only">Semantic mismatch was not corroborated by a timing anomaly</string>
+    <string name="beta_hook_timing_not_confirmed">No corroborated hook-timing anomaly was found</string>
+</resources>

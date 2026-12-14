@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+
+    <queries>
+        <intent>
+            <action android:name="android.net.VpnService" />
+        </intent>
+
+        <package android:name="com.v2ray.ang" />
+        <package android:name="io.github.saeeddev94.xray" />
+        <package android:name="io.nekohasekai.sfa" />
+        <package android:name="moe.nb4a" />
+        <package android:name="com.happproxy" />
+        <package android:name="app.hiddify.com" />
+        <package android:name="com.github.metacubex.clash.meta" />
+        <package android:name="com.github.shadowsocks" />
+        <package android:name="com.github.shadowsocks.tv" />
+        <package android:name="io.github.dovecoteescapee.byedpi" />
+        <package android:name="com.romanvht.byebyedpi" />
+        <package android:name="org.outline.android.client" />
+        <package android:name="com.psiphon3" />
+        <package android:name="org.getlantern.lantern" />
+        <package android:name="com.wireguard.android" />
+        <package android:name="com.strongswan.android" />
+        <package android:name="org.torproject.android" />
+        <package android:name="info.guardianproject.orfox" />
+        <package android:name="org.torproject.torbrowser" />
+        <package android:name="com.termux" />
+        <package android:name="org.aspect.tgwsproxy" />
+        <package android:name="org.aspect.tgwsproxy.android" />
+        <package android:name="io.nekohasekai.sagernet" />
+        <package android:name="uwu.mb4a" />
+        <package android:name="com.aerobox" />
+        <package android:name="com.nebula.karing" />
+        <package android:name="app.husi.singbox" />
+        <package android:name="xyz.a202132.app" />
+        <package android:name="com.v2raytun.android" />
+        <package android:name="dev.hexasoftware.v2box" />
+        <package android:name="com.avo.vpn" />
+        <package android:name="com.github.dyhkwong.sagernet" />
+    </queries>
+
+    <application
+        android:name=".RknHarderingApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher_n04_original"
+        android:label="@string/app_name"
+        android:usesCleartextTraffic="false"
+        android:roundIcon="@mipmap/ic_launcher_n04_original_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RKNHardering"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:localeConfig="@xml/locales_config"
+        tools:targetApi="tiramisu">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter android:label="@string/import_rkncheck_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/json" />
+                <data android:pathPattern=".*\\.rkncheck" />
+                <data android:host="*" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name=".LauncherOriginal"
+            android:targetActivity=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_n04_original"
+            android:roundIcon="@mipmap/ic_launcher_n04_original_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherProtanopia"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_n04_protanopia"
+            android:roundIcon="@mipmap/ic_launcher_n04_protanopia_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherDeuteranopia"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_n04_deuteranopia"
+            android:roundIcon="@mipmap/ic_launcher_n04_deuteranopia_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherTritanopia"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_n04_tritanopia"
+            android:roundIcon="@mipmap/ic_launcher_n04_tritanopia_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherMonochrome"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_n04_monochrome"
+            android:roundIcon="@mipmap/ic_launcher_n04_monochrome_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherClassic"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_classic"
+            android:roundIcon="@mipmap/ic_launcher_classic_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <service
+            android:name=".probe.privileged.RootPrivilegedProbeService"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+    </application>
+
+</manifest>

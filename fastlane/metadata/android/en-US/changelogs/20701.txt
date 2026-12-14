@@ -1,0 +1,4 @@
+Fixed error handling: failed checks show as errors and no longer trigger false "Needs review" verdicts (#66).
+Fixed false positives for foreign SIM home-routed roaming in Russia, including CDN/ICMP verdicts and final UI refresh (#63).
+Improved multi-SIM roaming/SIM-country detection and added the roaming note to the redesigned verdict card.
+Fixed SOCKS/auth proxy edge cases; Markdown/JSON exports include statuses, roaming/GeoIP, TUN/STUN, IP channels, proxy and Xray diagnostics.

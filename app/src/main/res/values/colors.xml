@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- M3 Grey Primary palette -->
+    <color name="md_primary">#FF5D5D6B</color>
+    <color name="md_on_primary">#FFFFFFFF</color>
+    <color name="md_primary_container">#FFE3E1EC</color>
+    <color name="md_on_primary_container">#FF1A1A26</color>
+    <color name="md_secondary_container">#FFE4E1F0</color>
+    <color name="md_on_secondary_container">#FF1B1B27</color>
+
+    <!-- M3 Surface tokens -->
+    <color name="md_surface">#FFFAFAFA</color>
+    <color name="md_surface_container">#FFF0EFF4</color>
+    <color name="md_surface_container_high">#FFE7E5ED</color>
+    <color name="md_on_surface">#FF1C1B1F</color>
+    <color name="md_on_surface_variant">#FF47464F</color>
+    <color name="md_outline_variant">#FFC8C5D0</color>
+    <color name="md_outline">#FF79767F</color>
+    <color name="md_outline_soft">#14FFFFFF</color>
+    <color name="md_accent_lavender">#FFB7AFD9</color>
+    <color name="md_accent_sky">#FF7BB7E5</color>
+
+    <!-- Status colours — used in findings and verdicts -->
+    <color name="status_green">#FF1A6B2A</color>
+    <color name="status_green_container">#FFD4EDDA</color>
+    <color name="status_red">#FFB3261E</color>
+    <color name="status_red_container">#FFFFDAD6</color>
+    <color name="status_amber">#FF7A5C00</color>
+    <color name="status_amber_container">#FFFFEFC8</color>
+    <color name="status_neutral">#FF5F6368</color>
+    <color name="status_neutral_container">#FFE5E5EA</color>
+
+    <!-- Color-vision accessibility palettes. Shape remains the primary cue. -->
+    <color name="status_cvd_clean">#FF005EA8</color>
+    <color name="status_cvd_clean_container">#FFD8EAFF</color>
+    <color name="status_cvd_review">#FF8A5A00</color>
+    <color name="status_cvd_review_container">#FFFFE7B3</color>
+    <color name="status_cvd_detected">#FF8F3D6B</color>
+    <color name="status_cvd_detected_container">#FFFFD8EA</color>
+    <color name="status_cvd_error">#FF3F3F46</color>
+    <color name="status_cvd_error_container">#FFE8E8EE</color>
+
+    <color name="status_tritan_clean">#FF006B54</color>
+    <color name="status_tritan_clean_container">#FFCCF1E6</color>
+    <color name="status_tritan_review">#FF6E4BA8</color>
+    <color name="status_tritan_review_container">#FFEBDDFF</color>
+    <color name="status_tritan_detected">#FFB24A00</color>
+    <color name="status_tritan_detected_container">#FFFFDEC2</color>
+
+    <color name="status_achromatopsia_clean">#FF5F6368</color>
+    <color name="status_achromatopsia_clean_container">#FFE5E5EA</color>
+    <color name="status_achromatopsia_review">#FF44474E</color>
+    <color name="status_achromatopsia_review_container">#FFDADCE2</color>
+    <color name="status_achromatopsia_detected">#FF202124</color>
+    <color name="status_achromatopsia_detected_container">#FFC7C7CC</color>
+    <color name="status_achromatopsia_error">#FF000000</color>
+    <color name="status_achromatopsia_error_container">#FFBFC0C4</color>
+
+    <!-- Legacy aliases — keep for existing code that references these -->
+    <color name="verdict_green">@color/status_green</color>
+    <color name="verdict_green_bg">@color/status_green_container</color>
+    <color name="verdict_yellow">@color/status_amber</color>
+    <color name="verdict_yellow_bg">@color/status_amber_container</color>
+    <color name="verdict_red">@color/status_red</color>
+    <color name="verdict_red_bg">@color/status_red_container</color>
+    <color name="finding_detected">@color/status_red</color>
+    <color name="finding_ok">@color/status_green</color>
+</resources>
